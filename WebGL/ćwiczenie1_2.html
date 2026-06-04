@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="/three.js"></script>
+    <script>
+      window.addEventListener("load", function () {
+        // scena 3D
+        const wysokosc = window.innerHeight;
+        const szerokosc = window.innerWidth;
+        console.log(wysokosc);
+        console.log(szerokosc);
+        const scene = new THREE.Scene();
+        let bt1 = document.getElementById("bt1");
+        bt1.addEventListener("click", function () {
+          //kamera perspektywiczna - przeczytaj dokładnie objaśnienia w komentarzach
+
+          let y = document.getElementById("range").value;
+          const light = new THREE.SpotLight(0xffffff, 1);
+          light.position.set(0, 10, 0);
+          light.target = scene;
+          light.intensity = 1;
+          light.name = "light";
+          scene.add(light);
+        });
+        let range1 = document.getElementById("range");
+        range1.addEventListener("input", function () {
+          let y = this.value;
+          console.log(y);
+          let light = scene.getObjectByName("light");
+          light.position.set(0, y, 0);
+        });
+        const camera = new THREE.PerspectiveCamera(
+          140, // kąt patrzenia kamery (FOV - field of view)
+          szerokosc / wysokosc, // proporcje widoku, powinny odpowiadać proporcjom ekranu przeglądarki użytkownika
+          0.1, // minimalna renderowana odległość
+          10000 // maksymalna renderowana odległość od kamery
+        );
+
+        // renderer wykorzystujący WebGL - działa stabilnie na wszystkich
+        // najnowszych przeglądarkach zarówno desktopowych jak mobilnych
+
+        const renderer = new THREE.WebGLRenderer();
+
+        renderer.useLegacyLights = true;
+
+        // kolor tła sceny - uwaga na prefix 0x a nie #
+
+        renderer.setClearColor(0xffffff);
+
+        // ustal rozmiary renderowanego okna w px (szer, wys)
+
+        renderer.setSize(szerokosc, wysokosc);
+
+        // dodanie renderera do diva, który istnieje na scenie
+
+        document.getElementById("root").appendChild(renderer.domElement);
+
+        camera.position.x = -200;
+        camera.position.y = 200;
+        camera.position.z = 200;
+
+        // lub
+        camera.position.set(100, 100, 100);
+
+        // nakierowanie kamery na punkt (0,0,0) w przestrzeni (zakładamy, że istnieje już scena)
+
+        camera.lookAt(scene.position);
+
+        // kluczowy element - animacja
+
+        let bt = document.getElementById("bt");
+        let cilcked = true;
+
+        bt.addEventListener("click", function () {
+          if (cilcked) {
+            console.log("jsjk");
+            camera.position.set(0, 100, 0);
+            camera.lookAt(scene.position);
+            cilcked = false;
+          } else {
+            console.log("else");
+            camera.position.set(100, 100, 100);
+            camera.lookAt(scene.position);
+            cilcked = true;
+          }
+        });
+
+        function render() {
+          camera.fov = 70;
+          camera.updateProjectionMatrix();
+          //w tym miejscu ustalamy wszelkie zmiany w projekcie (obrót, skalę, położenie obiektów)
+          //np zmieniająca się wartość rotacji obiektu
+
+          //mesh.rotation.y += 0.01;
+
+          //wykonywanie funkcji bez końca, ok 60 fps jeśli pozwala na to wydajność maszyny
+
+          requestAnimationFrame(render);
+
+          // potwierdzenie w konsoli, że render się wykonuje
+
+          console.log("render leci");
+
+          //ciągłe renderowanie / wyświetlanie widoku sceny naszą kamerą
+
+          renderer.render(scene, camera);
+        }
+        const axes = new THREE.AxesHelper(1000);
+        scene.add(axes);
+        // na koniec jednokrotne wykonanie powyższej funkcji
+        let geometry = new THREE.BoxGeometry(10, 10, 10);
+        let material = new THREE.MeshPhongMaterial({
+          specular: 0xffffff,
+          shininess: 50,
+          side: THREE.DoubleSide,
+          map: new THREE.TextureLoader().load("mats/test.png"),
+        });
+        const cube = new THREE.Mesh(geometry, material);
+        scene.add(cube);
+        geometry = new THREE.PlaneGeometry(100, 100);
+        const texture = new THREE.TextureLoader().load("mats/test1.png");
+        texture.wrapS = THREE.RepeatWrapping;
+        texture.wrapT = THREE.RepeatWrapping;
+        texture.repeat.set(4, 4);
+        material = new THREE.MeshPhongMaterial({
+          specular: 0xffffff,
+          shininess: 50,
+          side: THREE.DoubleSide,
+          map: texture,
+        });
+        plane = new THREE.Mesh(geometry, material);
+        plane.rotation.x = 1.57;
+        scene.add(plane);
+        render();
+      });
+    </script>
+    <style>
+      #root {
+      }
+
+      body {
+        margin: 0px;
+        overflow: hidden;
+        position: absolute;
+      }
+
+      input {
+        background-color: black;
+        position: absolute;
+      }
+
+      #bt {
+        position: absolute;
+        margin-left: 200px;
+      }
+
+      #bt1 {
+        position: absolute;
+        margin-left: 400px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <input type="range" id="range" max="100" min="1" value="50" />
+    <button id="bt">Klik</button>
+    <button id="bt1">św</button>
+    <div id="root"></div>
+  </body>
+</html>

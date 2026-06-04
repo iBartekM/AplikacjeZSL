@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/styles/style_nowy.css" type="text/css">
+</head>
+
+<body>
+ <div id="pliki">
+        <div id="katalog_names">
+            <h2>Directories:</h2>
+        </div>
+        <div id="katalogi">
+            {{#each folders}}
+            <div class="folder">{{this}}
+                <img src="/gfx/folder.jpg">
+                <a href="/delete_dir/{{this}}">X</a>
+            </div>
+            {{/each}}
+        </div>
+        <div id="katalog_names">
+            <h2>Files:</h2>
+        </div>
+        <div id="pliki_txt">
+        </div>
+    </div>
+    <form action="/createtxt" method="post">
+        <label for="txtName">Nazwa txt:</label>
+        <input type="text" id="txtName" name="txtName" required>
+        <button type="submit">Utwórz</button>
+    </form>
+
+</body>
+
+</html>

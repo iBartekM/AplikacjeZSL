@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    #srodek {
+        width: 600px;
+        height: 600px;
+        border: 2px solid black;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(4, 1fr);
+        gap: 10px;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+        cursor: pointer;
+    }
+</style>
+<script>
+    function obrazek() {
+        function shuffle(array) {
+            let currentIndex = array.length, randomIndex;
+
+            // While there remain elements to shuffle...
+            while (currentIndex !== 0) {
+
+                // Pick a remaining element...
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+
+                // And swap it with the current element.
+                [array[currentIndex], array[randomIndex]] = [
+                    array[randomIndex], array[currentIndex]];
+            }
+
+            return array;
+        }
+
+        var table = ['img/1.jpg', 'img/2.jpg', 'img/3.jpg', 'img/4.jpg', 'img/5.jpg', 'img/6.jpg', 'img/7.jpg', 'img/8.jpg',
+            'img/1.jpg', 'img/2.jpg', 'img/3.jpg', 'img/4.jpg', 'img/5.jpg', 'img/6.jpg', 'img/7.jpg', 'img/8.jpg'
+        ];
+
+        // Shuffle the array to ensure different images each time
+        table = shuffle(table);
+
+        for (let i = 1; i <= 16; i++) {
+            let obraz = document.getElementById(i.toString());
+            obraz.src = table[i - 1];
+        }
+
+        for (let i = 1; i <= 16; i++) {
+            let obraz = document.getElementById(i.toString());
+            obraz.onclick = function () {
+                console.log(i.toString());
+            }
+        }
+        function(t)
+    }
+</script>
+
+<body onload="obrazek()">
+    <div id="srodek">
+        <img src="img/0.jpg" id="1">
+        <img src="img/0.jpg" id="2">
+        <img src="img/0.jpg" id="3">
+        <img src="img/0.jpg" id="4">
+        <img src="img/0.jpg" id="5">
+        <img src="img/0.jpg" id="6">
+        <img src="img/0.jpg" id="7">
+        <img src="img/0.jpg" id="8">
+        <img src="img/0.jpg" id="9">
+        <img src="img/0.jpg" id="10">
+        <img src="img/0.jpg" id="11">
+        <img src="img/0.jpg" id="12">
+        <img src="img/0.jpg" id="13">
+        <img src="img/0.jpg" id="14">
+        <img src="img/0.jpg" id="15">
+        <img src="img/0.jpg" id="16">
+    </div>
+</body>
+
+</html>

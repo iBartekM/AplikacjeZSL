@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app">
+        <h1>{{ title }}</h1>
+        <p class="con">{{ content }}</p>
+        <a v-bind:href="link">
+               <img v-bind:src="image" />
+        </a>
+        <a v-bind:href="getLink()">
+               <img v-bind:src="getImage()" />
+        </a>
+        <a :href="getLink()">
+               <img v-bind:src="getImage()" />
+        </a>
+        <hr>
+        <div v-for="car in tab" :key="car.id" :class="getCarClass(car)">
+            <p>{{getCar(car)}}</p>
+            <img src="getCarImage(car)" alt="Car image">
+        </div>
+    </div>
+    <script>
+        const tab = [
+        {
+                            id: 1,
+                            name: 'Fiat',
+                            model: 'Bravo',
+                            year: 2008,
+                            img: '/gfx/fiat.webp'
+                        },
+                        {
+                            id: 2,
+                            name: 'BWM',
+                            model: 'XD',
+                            year: 2022,
+                            img: '/gfx/bmw.jpg'
+                        },
+                        {
+                            id: 3,
+                            name: 'Opel',
+                            model: 'Astra',
+                            year: 1998,
+                            img: '/gfx/asterka.webp'
+                        }
+        ]
+
+        const app = Vue.createApp({
+
+            data() {
+                return {
+                    link: "https://vuejs.org/",
+                    image: "https://vuejs.org/images/logo.png",
+                    title: "07: funkcje i atrtybuty",
+                    content: "v-bind -> jak połączyć atrybut z wynikiem działania funkcji",
+                    tab: tab
+                }
+            },
+            methods: {
+                getLink() {
+                    return this.link
+                },
+                getImage() {
+                    return this.image
+                },
+                getCar(car) {
+                    return `${car.name} - ${car.model} - ${car.year}`
+                },
+                getCarImage(car) {
+                    return car.img
+                },
+                carAge(year) {
+                    return year < 2000
+                },
+                getCarClass(car) {
+                    return this.carAge(car.year) ? 'dark' : 'light'
+                }
+            }
+        }).mount("#app")
+
+    </script>
+</body>
+
+</html>

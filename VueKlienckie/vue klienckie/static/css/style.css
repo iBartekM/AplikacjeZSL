@@ -1,0 +1,152 @@
+.con {
+    color: blue;
+    padding: 5px;
+}
+
+h1 {
+    color: red;
+}
+
+#app {
+    padding: 15px;
+}
+
+.list {
+    text-decoration: underline;
+    color: black;
+}
+
+.d1 {
+    display: flex;
+}
+
+.d2 {
+    display: flex;
+}
+
+.d21 {
+    display: flex;
+}
+
+.main {
+    display: flex;
+    flex-direction: row;
+    margin: 10px;
+}
+
+.dm {
+    display: block;
+    padding: 20px;
+}
+
+.br {
+    display: flex;
+    background-color: lightgrey;
+}
+
+select {
+    background-color: blue;
+    color: white;
+    height: 30px;
+    border-radius: 20px;
+}
+
+.sel {
+    margin-left: 5px;
+    color: blue;
+}
+
+button {
+    color: white;
+    background-color: blue;
+}
+
+.pad {
+    margin: 10px;
+}
+
+.c {
+    background-color: grey;
+}
+
+.block {
+    display: block;
+}
+
+.comp {
+    text-decoration: underline;
+    border: 5px blue dotted;
+    background-color: cornflowerblue;
+    margin: 10px;
+    width: 200px;
+    height: 50px;
+    text-align: center;
+}
+
+.comp1 {
+    text-decoration: underline;
+    border: 5px red dotted;
+    background-color: lightcoral;
+    margin: 10px;
+    width: 200px;
+    height: 50px;
+    text-align: center;
+}
+
+.comp2 {
+    text-decoration: underline;
+    border: 5px green dotted;
+    background-color: lightgreen;
+    margin: 10px;
+    width: 200px;
+    height: 50px;
+    text-align: center;
+}
+
+.comp3 {
+    border: 5px black dotted;
+    background-color: lightgrey;
+    margin: 10px;
+    width: 200px;
+    height: 200px;
+    text-align: center;
+}
+
+.comp4 {
+    border: 5px black dotted;
+    background-color: lightgrey;
+    margin: 10px;
+    width: 200px;
+    height: 200px;
+    text-align: center;
+}
+
+.comp5 {
+    border: 5px blue dotted;
+    margin: 10px;
+    width: 200px;
+    height: 200px;
+    text-align: center;
+}
+
+img {
+    width: 70px;
+    height: 70px;
+}
+
+.dark {
+    background-color: #333;
+    color: #fff;
+  }
+  
+  .light {
+    background-color: #f4f4f4;
+    color: #333;
+  }
+  
+  .car-container {
+    margin: 20px;
+    padding: 10px;
+    border: 1px solid #ccc;
+  }
+  

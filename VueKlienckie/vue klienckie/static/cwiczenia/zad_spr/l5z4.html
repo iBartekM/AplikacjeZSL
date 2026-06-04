@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app">
+        <h1>{{ title }}</h1>
+        <p class="con">{{ content }}</p>
+        <button @click="add">dodaj 1</button>
+        <div class="main">
+            <div class="comp5">
+                <test-component v-bind:prop-x="x" data="child-component"></test-component>
+            </div>
+            <div class="comp5">
+                <test-component v-bind:prop-x="x" data="child-component"></test-component>
+            </div>
+            <div class="comp5">
+                <test-component v-bind:prop-x="x" data="child-component"></test-component>
+            </div>
+        </div>
+
+    </div>
+    <script>
+
+        const TestComponent = {
+            template: `
+                <p>{{data}}</p>
+                <h1>{{propX}}</h1>
+                `,
+
+
+            props: ["propX", 'data']
+        }
+
+        Vue.createApp({
+
+            data() {
+                return {
+                    title: "04. Komponenty",
+                    content: "komunikacja rodzic (aplikacja) -> dziecko (komponent) => zmiana prop przez aplikację",
+                    x: 100
+                }
+            },
+            methods: {
+                add() {
+                    this.x++
+                }
+            },
+            components: {
+                'test-component': TestComponent
+            }
+        }).mount("#app")
+
+    </script>
+</body>
+
+</html>

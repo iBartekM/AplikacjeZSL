@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boats Game Grid</title>
+  <link rel="stylesheet" href="styles.css">
+<style>
+.grid {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    width:45vw;
+    height: 45vw;
+    gap:5px;
+}
+
+.cell {
+    
+}
+
+.ship {
+  background-color: #3498db;
+}
+.empty {
+    background-color: gray; 
+}
+
+.occupied-ship {
+  background-color: yellow;
+}
+
+.selectable-boat {
+    height:50px;
+    background-color:green;
+}
+.selectable-hover {
+    background-color:magenta;
+}
+.selected-boat {
+    background-color:blue;
+}
+.hover-ship {
+    background-color: green; 
+}
+.boat-1 {
+    width:50px
+    }
+.boat-2 {
+    width:100px
+    }
+.boat-3 {
+    width:150px
+    }
+.boat-4 {
+    width:200px
+    }
+body {
+    background-color:#BBBBBB;
+}
+.hit {
+    background-color:red;
+}
+.miss {
+    background-color:blue;
+}
+.hidden {
+    display:none;
+}
+#start-game {
+    background-color:red;
+}
+#game-over {
+    background-color:yellow;
+    width:100vw;
+    height:50px;
+}
+
+</style>
+</head>
+<body>
+<div id="game-over" class="hidden"></div>
+<button id="start-game" class="hidden"> Start game! </button>
+<button id="reset-game" class="hidden"> Reset game! </button>
+<div id="selectable-boats" style="display:flex; gap:20px; flex-direction:column;">
+</div>
+<div style="display: flex; justify-content: space-between;">
+<div id="player-container" class="grid">
+</div>
+<div id="bot-container" class="grid">
+</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

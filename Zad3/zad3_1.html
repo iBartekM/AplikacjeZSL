@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <img src="interia.png" id="sy" style="width: 300px;">
+    <script>
+        const el = document.getElementsByTagName("img")[0];
+        let w = parseInt(el.style.width);
+        let baba = true
+        setInterval(function(){
+            console.log(w)
+            if (baba) w+=20;
+            if (!baba) w-=20;
+            if (w > 500 || w < 300) baba = !baba
+            el.style.width = w + "px"
+        }, 100)
+    </script>
+</html>

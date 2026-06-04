@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app">
+        <h1>{{ title }}</h1>
+        <p class="con">{{ content }}</p>
+        <div class="main">
+            <items-comp class="comp"></items-comp>
+            <items-comp class="comp"></items-comp>
+            <items-comp class="comp"></items-comp>
+        </div>
+        <div class="main">
+            <change-title-comp class="comp1"></change-title-comp>
+            <add-item-comp class="comp2"></add-item-comp>
+        </div>
+    </div>
+
+    <script>
+        const ItemsComp = {
+            template: "<h3>ItemsComponent</h3>"
+        }
+        const ChangeTitleComp = {
+            template: "<h3>ChangeTitleComponent</h3>"
+        }
+        const AddItemComp = {
+            template: "<h3>AddItemComponent</h3>"
+        }
+        Vue.createApp({
+
+            data() {
+                return {
+                    title: "01. Komponenty",
+                    content: "rejestracja komponentu - components:{}"
+                }
+            },
+            methods: {},
+            components: {
+                "items-comp": ItemsComp,
+                "change-title-comp": ChangeTitleComp,
+                "add-item-comp": AddItemComp,
+            }
+        }).mount("#app")
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,127 @@
+<html>
+<head>
+<script>
+  function AnalizujPesel(id)
+  {
+    var peselWartosc = prompt('Podaj pesel')
+
+    if(peselWartosc.length != 11){
+        alert("Pesel musi mieć dokładnie 11 znaków!")
+    }
+
+    var cyfryPesel = new Array();
+    for (i = 0; i < 11; i++)
+    {
+      cyfryPesel[i] = parseInt(peselWartosc.substring(i, i + 1)); // peselWartosc pobiera pojedynczy znak z pesel na miejscu i
+      if (isNaN(cyfryPesel[i]))
+      {
+        alert("W peselu sa litery!")
+      }
+    }
+    var wagi = [1, 3, 7, 9, 1, 3, 7, 9, 1, 3, 1];
+    var suma = 0;
+    for (i = 0; i < 11; i++)
+      suma += wagi[i] * cyfryPesel[i];
+    if ((suma % 10) != 0){
+        alert('Suma kontrolna niepodzielna przez 10!')
+    }
+
+    var rok = 1900 + cyfryPesel[0] * 10 + cyfryPesel[1];
+    if (cyfryPesel[2] >= 2 && cyfryPesel[2] < 8)
+      rok += Math.floor(cyfryPesel[2] / 2) * 100;
+    if (cyfryPesel[2] >= 8)
+      rok -= 100;
+
+    var miesiac = (cyfryPesel[2] % 2) * 10 + cyfryPesel[3]; // Określa miesiąc na podstawie trzeciej i czwartej cyfry numeru PESL. Jeśli trzecia cyfra jest parzysta, to miesiąc to druga cyfra mnożona przez 10, a jeśli nieparzysta, to dodaje jedynie czwartą cyfrę
+    var dzien = cyfryPesel[4] * 10 + cyfryPesel[5]; //Określa dzień na podstawie piątej i szóstej cyfry numeru PESEL
+
+    if (!SprawdzDate(dzien, miesiac, rok)){
+      alert("Niepoprawna data!")
+    }
+    
+    if (miesiac == 1){
+      miesiac = 'Styczeń'
+    }
+    else if(miesiac == 2){
+      miesiac = 'Luty'
+    }
+    else if(miesiac == 3){
+      miesiac = 'Marzec'
+    }
+    else if(miesiac == 4){
+      miesiac = 'Kwiecień'
+    }
+    else if(miesiac == 5){
+      miesiac = 'Maj'
+    }
+    else if(miesiac == 6){
+      miesiac = 'Czerwiec'
+    }
+    else if(miesiac == 7){
+      miesiac = 'Lipiec'
+    }
+    else if(miesiac == 8){
+      miesiac = 'Sierpień'
+    }
+    else if(miesiac == 9){
+      miesiac = 'Wrzesień'
+    }
+    else if(miesiac == 10){
+      miesiac = 'Październik'
+    }
+    else if(miesiac == 11){
+      miesiac = 'Listopad'
+    }
+    else if(miesiac == 12){
+      miesiac = 'Grudzień'
+    }
+
+
+    var plec = (cyfryPesel[9] % 2 == 1) ? "M" : "K";
+
+    document.getElementById("rok").value = rok;
+    document.getElementById("miesiac").value = miesiac;
+    document.getElementById("dzien").value = dzien;
+    document.getElementById("plec").value = plec;
+  }
+  
+  
+  function SprawdzDate(dzien, miesiac, rok)
+  {
+    var data = new Date(rok, miesiac-1, dzien); // Zwraca true albo false, miesiac -1, ponieważ jesli 1 to styczeń to 0 odpowiada mu jako indeks
+    return data.getDate() == dzien &&
+          data.getMonth() == miesiac-1 &&
+          data.getFullYear() == rok;
+  }
+  //Ten submit służy tylko do odświerzenia strony bez klikania F5
+</script>
+</head>
+<body onload="AnalizujPesel('pesel');">
+    <form>
+      <table>
+        <tr>
+          <td>Rok:</td>
+          <td><input id="rok" type="text"/></td>
+        </tr>
+        <tr>
+          <td>Miesiac:</td>
+          <td><input id="miesiac" type="text"/></td>
+        </tr>
+        <tr>
+          <td>Dzień:</td>
+          <td><input id="dzien" type="text"/></td>
+        </tr>
+        <tr>
+          <td>Płeć:</td>
+          <td><input id="plec" type="text"/></td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <input type="submit" value="Submit" >
+          </td>
+        </tr>
+      </table>
+    </form>
+    <a link href="zad1.html">Powrót do zadania 1</a>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake Game</title>
+    <style>
+      canvas {
+        border: 1px solid #000;
+        margin: 20px auto;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="snakeCanvas" width="400" height="400"></canvas>
+
+    <script>
+      const canvas = document.getElementById("snakeCanvas");
+      const context = canvas.getContext("2d");
+
+      const gridSize = 20;
+      const gridColor = "#CCC";
+      let snake = [{ x: 10, y: 10 }];
+      let direction = "right";
+      let nextDirection = "right";
+      let food = { x: 15, y: 15 };
+
+      function drawGrid() {
+        for (let x = 0; x < canvas.width; x += gridSize) {
+          for (let y = 0; y < canvas.height; y += gridSize) {
+            context.fillStyle =
+              (x / gridSize + y / gridSize) % 2 === 0 ? gridColor : "#FFF"; // Jeżeli 0 to szary jak nie to biały
+            context.fillRect(x, y, gridSize, gridSize); // lewy górny x, y i width i height grida, dzięki temu canvas wie jak duży jest
+          }
+        }
+      }
+
+      function drawSnake() {
+        context.fillStyle = "#00F";
+        snake.forEach((segment) => {
+          //Każdy segment węża
+          context.fillRect(
+            segment.x * gridSize, //x i y każddego ciałka wonsza * size aby były px, (bez mnożenia canvas traktowałby to jako siatke 1 na 1)
+            segment.y * gridSize,
+            gridSize,
+            gridSize
+          );
+        });
+      }
+
+      function drawFood() {
+        context.fillStyle = "#F00";
+        context.fillRect(
+          // x i y jedzonka i tak samo jak z wonszem
+          food.x * gridSize,
+          food.y * gridSize,
+          gridSize,
+          gridSize
+        );
+      }
+
+      function update() {
+        direction = nextDirection;
+
+        const head = { x: snake[0].x, y: snake[0].y };
+        switch (direction) {
+          case "up":
+            head.y--;
+            break;
+          case "down":
+            head.y++;
+            break;
+          case "left":
+            head.x--;
+            break;
+          case "right":
+            head.x++;
+            break;
+        }
+
+        if (
+          head.x < 0 || // Warunek 1: Głowa węża wychodzi poza lewą krawędź
+          head.x >= canvas.width / gridSize || // Warunek 2: Głowa węża wychodzi poza prawą krawędź
+          head.y < 0 || // Warunek 3: Głowa węża wychodzi poza górną krawędź
+          head.y >= canvas.height / gridSize || // Warunek 4: Głowa węża wychodzi poza dolną krawędź
+          checkCollision(head.x, head.y) // Warunek 5: Głowa węża koliduje z samym sobą
+        ) {
+          resetGame();
+          return;
+        }
+
+        if (head.x === food.x && head.y === food.y) {
+          snake.unshift(food);
+          generateFood();
+        } else {
+          // Usuń ostatni segment węża, przesuń pozostałe segmenty o jeden do przodu
+          // i dodaj nowy segment na przedzie o współrzędnych głowy węża (head).
+          snake.pop();
+          snake.unshift(head);
+        }
+      }
+
+      function generateFood() {
+        // Generate food
+        food = {
+          x: Math.floor(Math.random() * (canvas.width / gridSize)),
+          y: Math.floor(Math.random() * (canvas.height / gridSize)),
+        };
+      }
+
+      function resetGame() {
+        snake = [{ x: 10, y: 10 }];
+        direction = "right";
+        nextDirection = "right";
+        generateFood();
+      }
+
+      function checkCollision(x, y) {
+        return snake
+          .slice(1)
+          .some((segment) => segment.x === x && segment.y === y); // some - sprawdza czy jakikolwiek element tablicy czyli w tym przypadku czy x i y głowy są takie same z jakimkolwiek x, y body
+      }
+
+      function main() {
+        canvas.width |= 0;
+
+        drawGrid();
+
+        drawSnake();
+
+        drawFood();
+        update();
+      }
+      setInterval(main, 100);
+
+      window.addEventListener("keydown", (event) => {
+        switch (event.key) {
+          case "ArrowUp":
+            if (direction !== "down") nextDirection = "up";
+            break;
+          case "ArrowDown":
+            if (direction !== "up") nextDirection = "down";
+            break;
+          case "ArrowLeft":
+            if (direction !== "right") nextDirection = "left";
+            break;
+          case "ArrowRight":
+            if (direction !== "left") nextDirection = "right";
+            break;
+        }
+      });
+
+      generateFood();
+    </script>
+  </body>
+</html>

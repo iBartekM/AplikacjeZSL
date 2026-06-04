@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function blurek() {
+            console.log("ale jazda!!!")
+        }
+
+        //let el = document.getElementById("divek");
+        //console.log(el);    // null
+
+        function init() {
+            let el = document.getElementById("divek");
+            console.log(el);
+            el.onclick = function () {
+                console.log("ok");
+                el.innerHTML = "LOL";
+                console.log(this); // element
+            }
+
+            el.onclick = () => { // ten sposób nadpisuje poprzednie zdarzenie tego samego typu
+                console.log("ok2", this); // ok2   window
+            }
+
+            // Listenery
+            const el2 = document.getElementById("divek2");
+            el2.addEventListener("click", function () {
+                console.log("no", this)
+            }, false);
+
+            el2.addEventListener("click", (e) => {
+                console.log("NO", this, e.target)
+            }, false);
+
+            // Listener dodaje kolejne zderzenie
+            let test = () => {
+                console.log("test");
+                el2.removeEventListener("click", test, false);
+            }
+            el2.addEventListener("click", test, false); // false -> patrz niej bubbling
+
+
+            // Event Bubbling/capturing
+            const outer = document.getElementById("outer");
+            const inner = document.getElementById("inner");
+            outer.addEventListener("click", () => console.log("OUTER"), false)
+            inner.addEventListener("click", (e) => {
+                console.log("INNER");
+                e.stopPropagation();
+            }, true)
+
+            inner.oncontextmenu = function (e) {
+                e.preventDefault();
+            }
+        }
+    </script>
+</head>
+
+<body onload="init();">
+    <input oninput="console.log(this,this.value, event);" onblur="blurek();">
+    <input oninput="console.log(this,this.value)">
+    <div id="divek">Klick ME!!!</div>
+    <div id="divek2">Klick ME 2!!!</div>
+    <div id="outer">Outer
+        <div id="inner">Inner</div>
+    </div>
+</body>
+
+</html>
+
+
+
+
+let obraz2 = document.getElementById("2");
+console.log(obraz2);
+obraz1.onclick = function () {
+console.log("2");
+}
+let obraz3 = document.getElementById("3");
+console.log(obraz3);
+obraz1.onclick = function () {
+console.log("3");
+}
+let obraz4 = document.getElementById("4");
+console.log(obraz4);
+obraz1.onclick = function () {
+console.log("4");
+}
+let obraz5 = document.getElementById("5");
+console.log(obraz5);
+obraz1.onclick = function () {
+console.log("5");
+}
+let obraz6 = document.getElementById("6");
+console.log(obraz6);
+obraz1.onclick = function () {
+console.log("6");
+}
+let obraz7 = document.getElementById("7");
+console.log(obraz7);
+obraz1.onclick = function () {
+console.log("7");
+}
+let obraz8 = document.getElementById("8");
+console.log(obraz8);
+obraz1.onclick = function () {
+console.log("8");
+}
+let obraz9 = document.getElementById("9");
+console.log(obraz9);
+obraz1.onclick = function () {
+console.log("9");
+}
+let obraz10 = document.getElementById("10");
+console.log(obraz10);
+obraz1.onclick = function () {
+console.log("10");
+}
+let obraz11 = document.getElementById("11");
+console.log(obraz11);
+obraz1.onclick = function () {
+console.log("11");
+}
+let obraz12 = document.getElementById("12");
+console.log(obraz12);
+obraz1.onclick = function () {
+console.log("12");
+}
+let obraz13 = document.getElementById("13");
+console.log(obraz13);
+obraz1.onclick = function () {
+console.log("13");
+}
+let obraz14 = document.getElementById("14");
+console.log(obraz14);
+obraz1.onclick = function () {
+console.log("14");
+}
+let obraz15 = document.getElementById("15");
+console.log(obraz15);
+obraz1.onclick = function () {
+console.log("15");
+}
+let obraz16 = document.getElementById("16");
+console.log(obraz16);
+obraz1.onclick = function () {
+console.log("16");
+}

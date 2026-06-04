@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app">
+        <h1>{{ title }}</h1>
+        <p class="con">{{ content }}</p>
+        <form class="br" action="/aaa" method="POST" @reset="reset" @submit="submit">
+            <input class="pad c" type="text">
+            <input class="pad" type="reset" value="zresetuj">
+            <input class="pad" type="submit">
+            <input class="pad" type="checkbox" @change="check">blokada zdarzeń
+        </form>
+        <p>{{ mesg }}</p>
+    </div>
+
+    <script>
+        Vue.createApp({
+
+            data() {
+                return {
+                    title: "01. Forms",
+                    content: "modyfikacja domyślnych zdarzeń, e.preventDefault()",
+                    spr: "",
+                    mesg: "info"
+                }
+            },
+            methods: {
+                reset(e) {
+                    if (this.spr == true) {
+                        e.preventDefault();
+                        this.mesg = "formularz się nie resetuje"
+                    }
+                    this.mesg = "formularz zresetowany"
+                },
+                submit(e) {
+                    if (this.spr == true) {
+                        e.preventDefault();
+                        this.mesg = "formularz się nie wysyła"
+                    }
+                    this.mesg = "formularz wysłany"
+                },
+                check(e) {
+                    this.spr = e.target.checked
+                    console.log(this.spr);
+                }
+            }
+        }).mount("#app")
+
+    </script>
+</body>
+
+</html>

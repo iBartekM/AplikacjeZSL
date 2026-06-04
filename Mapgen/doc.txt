@@ -1,0 +1,337 @@
+---Plik: app.ts
+Podsumowanie
+
+Plik app.ts zawiera główną logikę aplikacji, inicjalizującą oraz kontrolującą interakcje użytkownika z elementami graficznymi na stronie.
+Opis
+
+Plik app.ts definiuje interfejsy i klasy odpowiedzialne za zarządzanie sprite'ami (elementami graficznymi) na planszy oraz obsługę zdarzeń użytkownika takich jak klikanie czy ruch myszy.
+Wersja
+
+1.0.0
+
+
+Interfejs: Spritee
+Atrybuty
+
+    x: number - Pozycja X sprite'a.
+    y: number - Pozycja Y sprite'a.
+    ctx: CanvasRenderingContext2D - Kontekst rysowania dla canvasu.
+    canvas: HTMLCanvasElement - Element canvas reprezentujący sprite'a.
+
+Metody
+
+    draw(): void - Metoda rysująca sprite'a na canvasie.
+
+Klasa: Sprite
+Implementuje: Spritee
+Atrybuty
+
+    x: number - Pozycja X sprite'a, przeskalowana o 48.
+    y: number - Pozycja Y sprite'a, przeskalowana o 48.
+    ctx: CanvasRenderingContext2D - Kontekst rysowania dla canvasu.
+    canvas: HTMLCanvasElement - Element canvas reprezentujący sprite'a.
+
+Konstruktor
+
+    constructor(x: number, y: number) - Tworzy nowy obiekt Sprite z określoną pozycją. Pozycja jest przeliczana, a canvas jest odpowiednio stylizowany i dodawany do DOM. Metoda draw jest wywoływana w celu narysowania sprite'a.
+
+Metody
+
+    draw(): void - Ładuje obraz z arkusza sprite'ów i rysuje go na canvasie.
+
+Interfejs: SpriteHandler
+Atrybuty
+
+    sprite: Sprite - Obiekt typu Sprite.
+
+Klasa: SpriteHandler
+Implementuje: SpriteHandler
+Atrybuty
+
+    sprite: Sprite - Obiekt typu Sprite.
+
+Konstruktor
+
+    constructor(plansza: Plansza) - Tworzy instancję SpriteHandler i inicjalizuje siatkę sprite'ów na planszy (32x20). Dodaje nasłuchiwanie zdarzeń kliknięcia na każdy sprite, wywołując metodę changeSprites obiektu Plansza.
+
+Importy
+
+    import Zapis from './Zapis' - Importuje moduł Zapis.
+    import Bloczek from './Bloczek' - Importuje moduł Bloczek.
+    import Plansza from './Plansza' - Importuje moduł Plansza.
+
+Inicjalizacja
+const plansza = new Plansza();
+
+Tworzy nową instancję Plansza.
+Obsługa Zdarzeń
+
+    document.addEventListener('keydown', (e: KeyboardEvent) => { ... }); - Nasłuchuje zdarzeń naciśnięcia klawisza. Jeśli naciśnięty jest klawisz 'Delete', odznacza wszystkie wybrane sprite'y.
+    document.addEventListener('mousemove', (e: MouseEvent) => { ... }); - Nasłuchuje zdarzeń ruchu myszy, aktualizując zaznaczenie na planszy.
+
+Tworzenie Handlerów
+
+    const spriteHandler = new SpriteHandler(plansza); - Tworzy nową instancję SpriteHandler, inicjalizując sprite'y na planszy.
+    const zapis = new Zapis(plansza); - Tworzy nową instancję Zapis, zarządzającą zapisem stanu planszy.
+
+
+---Plik: Bloczek.ts
+Podsumowanie
+
+Plik Bloczek.ts definiuje interfejs oraz klasę reprezentującą pojedynczy blok (bloczek) w aplikacji. Bloczki mogą być rysowane, zaznaczane oraz odznaczane.
+Opis
+
+Plik zawiera interfejs Bloczekk, który definiuje właściwości i metody wymagane dla klasy bloczka. Implementacja tego interfejsu jest realizowana w klasie Bloczek, która zajmuje się rysowaniem bloczka na canvasie oraz obsługą stanu zaznaczenia.
+Interfejs: Bloczekk
+Opis
+
+Interfejs Bloczekk definiuje strukturę i metody wymagane dla obiektów reprezentujących bloczki.
+Właściwości
+
+    x: number - Pozycja X bloczka.
+    y: number - Pozycja Y bloczka.
+    selected: boolean - Flaga wskazująca, czy bloczek jest zaznaczony.
+    ctx: CanvasRenderingContext2D - Kontekst rysowania canvasu bloczka.
+    canvas: HTMLCanvasElement - Element canvas reprezentujący bloczek.
+
+Metody
+
+    draw(spritePosition: { x: number; y: number }): void - Rysuje bloczek w zadanej pozycji sprite'a.
+    select(): void - Zaznacza bloczek.
+    unselect(): void - Odznacza bloczek.
+
+Klasa: Bloczek
+Implementuje: Bloczekk
+Statyczne Właściwości
+
+    static spriteSheet: string = 'sprites.png' - Ścieżka do arkusza sprite'ów.
+
+Właściwości
+
+    readonly x: number - Pozycja X bloczka.
+    readonly y: number - Pozycja Y bloczka.
+    ctx: CanvasRenderingContext2D - Kontekst rysowania canvasu bloczka.
+    canvas: HTMLCanvasElement - Element canvas reprezentujący bloczek.
+    selected: boolean - Flaga wskazująca, czy bloczek jest zaznaczony.
+    spritePosition: { x: number; y: number } = { x: -100, y: -100 } - Pozycja sprite'a na arkuszu sprite'ów.
+
+Konstruktor
+
+    constructor(x: number, y: number) - Tworzy nowy obiekt Bloczek z określoną pozycją. Ustawia początkowy stan bloczka, tworzy canvas, ustawia jego styl oraz dodaje go do DOM.
+
+Metody
+
+    draw(spritePosition: { x: number; y: number }): void - Ładuje obraz z arkusza sprite'ów i rysuje go na canvasie w zadanej pozycji sprite'a.
+    select(): void - Zaznacza bloczek, zmieniając jego wygląd na bardziej przeźroczysty i dodając szary kolor.
+    unselect(): void - Odznacza bloczek, przywracając jego pierwotny wygląd.
+
+Export
+
+    export default Bloczek; - Eksportuje klasę Bloczek jako domyślny eksport modułu.
+
+
+---Plik: Plansza.ts
+Podsumowanie
+
+Plik Plansza.ts definiuje klasę Plansza, która zarządza bloczkami na planszy oraz obsługuje zaznaczanie bloczków.
+Opis
+
+Klasa Plansza zawiera metodę inicjalizującą planszę z bloczkami, metody do zaznaczania i odznaczania bloczków oraz do aktualizowania stanu wizualnego zaznaczenia.
+Klasa: Plansza
+Atrybuty
+
+    bloczki: Bloczek[] - Tablica przechowująca wszystkie bloczki na planszy.
+    selected: Bloczek[] - Tablica przechowująca aktualnie zaznaczone bloczki.
+    ctrl: boolean - Flaga wskazująca, czy klawisz Ctrl jest wciśnięty.
+    last: Bloczek - Ostatni zaznaczony bloczek.
+    automat: boolean - Flaga wskazująca, czy automatyczne zaznaczanie kolejnych bloczków jest włączone.
+    spritePosition: { x: number; y: number } - Aktualna pozycja sprite'a.
+
+Konstruktor
+
+    constructor() - Tworzy nową instancję Plansza. Inicjalizuje siatkę bloczków (30x30) oraz dodaje obsługę zdarzeń myszy dla każdego bloczka.
+
+Metody
+updateZaznaczenie(e: MouseEvent): void
+
+Aktualizuje wizualne zaznaczenie na planszy na podstawie pozycji myszy. Jeśli nie ma zaznaczonego bloczka, ukrywa overlay zaznaczenia.
+Parametry
+
+    e: MouseEvent - Obiekt zdarzenia myszy.
+
+changeSprites(spritePosition: { x: number; y: number }): void
+
+Zmienia pozycję sprite'a dla zaznaczonych bloczków. Jeśli automatyczne zaznaczanie jest włączone, zaznacza następny bloczek w prawo od ostatniego zaznaczonego bloczka.
+Parametry
+
+    spritePosition: { x: number; y: number } - Nowa pozycja sprite'a.
+
+select(bloczek: Bloczek): void
+
+Zaznacza podany bloczek i dodaje go do tablicy zaznaczonych bloczków. Jeśli klawisz Ctrl jest wciśnięty, dodaje lub usuwa bloczek z zaznaczenia.
+Parametry
+
+    bloczek: Bloczek - Bloczek do zaznaczenia.
+
+unselect(): void
+
+Odznacza wszystkie zaznaczone bloczki i czyści tablicę zaznaczonych bloczków.
+Konstruktor
+constructor()
+
+Inicjalizuje planszę, tworząc 30x30 bloczków. Dla każdego bloczka dodaje obsługę zdarzeń mousedown i mouseup, które zarządzają stanem zaznaczenia.
+Metody
+updateZaznaczenie(e: MouseEvent): void
+
+Aktualizuje wizualne zaznaczenie na planszy, uwzględniając pozycję myszy oraz ostatni zaznaczony bloczek. Jeśli nie ma zaznaczonego bloczka (this.last jest null), ukrywa overlay zaznaczenia.
+changeSprites(spritePosition: { x: number; y: number }): void
+
+Zmienia pozycję sprite'a dla wszystkich zaznaczonych bloczków na nową pozycję. Jeśli flaga automat jest ustawiona na true, zaznacza kolejny bloczek po ostatnim zaznaczonym bloczku.
+select(bloczek: Bloczek): void
+
+Zaznacza podany bloczek, dodając go do tablicy zaznaczonych bloczków. Jeśli klawisz Ctrl jest wciśnięty, dodaje bloczek do zaznaczenia lub usuwa go z niego. Aktualizuje wizualne zaznaczenie bloczków.
+Export
+
+    export default Plansza; - Eksportuje klasę Plansza jako domyślny eksport modułu.
+
+
+---Plik: Zapis.ts
+Podsumowanie
+
+Plik Zapis.ts definiuje interfejs oraz klasę zajmującą się zapisywaniem i ładowaniem stanu planszy zawierającej bloczki.
+Opis
+
+Klasa Zapis umożliwia zapisanie stanu planszy do pliku JSON oraz wczytanie go z powrotem. Interfejs Zapiszer definiuje metody save i load, które są zaimplementowane w klasie Zapis.
+Interfejs: ZapisData
+Opis
+
+Interfejs ZapisData definiuje strukturę danych, które będą zapisywane i ładowane dla każdego bloczka.
+Właściwości
+
+    x: number - Pozycja X bloczka.
+    y: number - Pozycja Y bloczka.
+    selected: { x: number; y: number } - Pozycja sprite'a bloczka.
+
+Interfejs: Zapiszer
+Opis
+
+Interfejs Zapiszer definiuje metody wymagane do implementacji funkcji zapisu i ładowania stanu planszy.
+Właściwości
+
+    plansza: Plansza - Obiekt planszy, który będzie zapisywany i ładowany.
+
+Metody
+
+    save(): void - Zapisuje stan planszy.
+    load(): void - Ładuje stan planszy.
+
+Klasa: Zapis
+Implementuje: Zapiszer
+Właściwości
+
+    plansza: Plansza - Obiekt planszy, który będzie zapisywany i ładowany.
+
+Konstruktor
+
+    constructor(plansza: Plansza) - Tworzy nową instancję Zapis dla podanej planszy. Dodaje obsługę zdarzeń kliknięcia na przyciski zapisu i ładowania.
+
+Metody
+save(): void
+
+Zapisuje aktualny stan planszy do pliku JSON. Dla każdego bloczka zapisuje jego pozycję oraz pozycję sprite'a.
+
+    Tworzy tablicę data z danymi wszystkich bloczków.
+    Tworzy obiekt Blob z JSON-em reprezentującym stan planszy.
+    Tworzy element a, ustawia jego atrybuty href i download, a następnie klika go, aby pobrać plik.
+
+load(): void
+
+Ładuje stan planszy z pliku JSON. Czyści aktualny stan planszy i ustawia nowy stan na podstawie wczytanych danych.
+
+    Tworzy element input typu file i ustawia jego atrybut accept na application/json.
+    Dodaje obsługę zdarzenia change, które jest wywoływane po wybraniu pliku.
+    Odczytuje zawartość pliku i parsuje dane JSON.
+    Czyści aktualny stan planszy.
+    Aktualizuje stan planszy na podstawie wczytanych danych, ustawiając pozycję sprite'a dla każdego bloczka.
+
+Export
+
+    export default Zapis; - Eksportuje klasę Zapis jako domyślny eksport modułu.
+
+---Plik: webpack.config.js
+Podsumowanie
+
+Plik webpack.config.js konfiguruje narzędzie Webpack do budowania projektu TypeScript. Określa punkt wejścia, miejsce wyjścia, zasady ładowania plików TypeScript oraz dodatkowe ustawienia.
+Opis
+
+Konfiguracja Webpack w tym pliku pozwala na automatyczne kompilowanie kodu TypeScript do JavaScript oraz na monitorowanie zmian w kodzie źródłowym i automatyczne przebudowywanie projektu.
+Struktura Konfiguracji
+entry
+
+Określa punkt wejścia do aplikacji.
+
+    app: "./src/app.ts" - Główny plik aplikacji, od którego Webpack zaczyna budowanie zależności.
+
+output
+
+Określa miejsce wyjścia oraz nazwę pliku wynikowego.
+
+    path: path.resolve(__dirname, "./dist") - Ścieżka do katalogu, w którym zostanie umieszczony wynikowy plik JavaScript.
+    filename: "[name].bundle.js" - Nazwa wynikowego pliku JavaScript. [name] zostanie zastąpione nazwą wpisu (w tym przypadku app).
+
+module
+
+Definiuje zasady dotyczące ładowania plików.
+
+    rules - Tablica zawierająca zasady ładowania plików:
+        test: /\.tsx?$/ - Reguła dla plików TypeScript (.ts i .tsx).
+        use: "ts-loader" - Używa ts-loader do ładowania plików TypeScript.
+        exclude: /node_modules/ - Wyklucza katalog node_modules z przetwarzania.
+
+resolve
+
+Określa rozszerzenia plików, które będą brane pod uwagę podczas importowania.
+
+    extensions: [".tsx", ".ts", ".js"] - Lista rozszerzeń, które będą rozpoznawane podczas importowania modułów.
+
+watch
+
+Określa, czy Webpack ma monitorować zmiany w plikach źródłowych i automatycznie przebudowywać projekt.
+
+    watch: true - Włącza tryb monitorowania zmian.
+
+Moduły i Wtyczki
+path
+
+Wbudowany moduł Node.js do pracy ze ścieżkami plików i katalogów.
+
+    const path = require("path"); - Importuje moduł path.
+
+ts-loader
+
+Loader dla Webpack, który obsługuje pliki TypeScript.
+
+    use: "ts-loader" - Używa ts-loader do przetwarzania plików TypeScript.
+
+Export
+
+    module.exports - Eksportuje konfigurację Webpack.
+
+---Plik: app.bundle.js
+Podsumowanie
+
+Plik app.bundle.js jest wygenerowanym przez Webpack plikiem JavaScript, który zawiera zbudowany kod całej aplikacji. Został wygenerowany przy użyciu devtool eval, co nie jest zalecane dla środowiska produkcyjnego, ponieważ utrudnia czytelność kodu oraz wydajność. Jeśli chcesz uzyskać bardziej czytelny kod lub przygotować plik do produkcji, użyj innych ustawień devtool lub zmień tryb na production.
+Użycie eval
+
+Webpack używa funkcji eval do tworzenia oddzielnych plików źródłowych w narzędziach deweloperskich przeglądarki. Funkcja eval generuje kod w czasie rzeczywistym, co może powodować problemy z wydajnością i bezpieczeństwem. W środowisku produkcyjnym zaleca się wyłączenie eval i użycie bardziej optymalnych narzędzi do tworzenia map źródłowych (source maps).
+Struktura Pliku
+
+Plik app.bundle.js zawiera zbudowany kod kilku modułów aplikacji:
+
+    Bloczek.ts: Moduł definiujący klasę Bloczek, która reprezentuje pojedynczy bloczek na planszy. Każdy bloczek ma swoje współrzędne x i y, stan zaznaczenia oraz metody do rysowania i zaznaczania bloczka.
+
+    Plansza.ts: Moduł definiujący klasę Plansza, która zarządza wszystkimi bloczkami na planszy. Klasa ta obsługuje interakcje użytkownika, takie jak zaznaczanie i zmiana pozycji sprite’ów.
+
+    Zapis.ts: Moduł definiujący klasę Zapis, która zajmuje się zapisywaniem i wczytywaniem stanu planszy. Dane planszy są zapisywane w formacie JSON.
+
+    app.ts: Główny plik aplikacji, który inicjalizuje obiekty Plansza i Zapis, oraz ustawia event listenery dla interakcji użytkownika. Zawiera również definicję klasy Sprite oraz SpriteHandler, które obsługują rysowanie i interakcję ze sprite’ami.

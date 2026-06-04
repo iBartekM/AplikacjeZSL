@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app">
+        <h1>{{ title }}</h1>
+        <p class="con">{{ content }}</p>
+        <div class="main">
+            <comp-a class="comp3"></comp-a>
+            <comp-a class="comp3"></comp-a>
+            <comp-a class="comp3"></comp-a>
+        </div>
+    </div>
+    <script>
+        const ComponentA = {
+
+            template: `
+            <div>
+                <h4>{{a}}</h4>
+                <p>Imię: {{b}}</p>
+                <p>Nazwisko: {{c}}</p>
+                <p>Wiek: {{d}}</p>
+                <p>Zawód: {{e}}</p>
+            </div>
+         `,
+
+            data() {
+                return {
+                    a: "Moja wizytówka",
+                    b: "Jan",
+                    c: "Nowak",
+                    d: "30",
+                    e: "Informatyk"
+                }
+            },
+
+            methods: {
+
+            },
+        };
+        Vue.createApp({
+
+            data() {
+                return {
+                    title: "02. Komponenty",
+                    content: "data i template komponentu"
+                }
+            },
+            methods: {},
+            components: {
+                "comp-a": ComponentA
+            }
+        }).mount("#app")
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app">
+        <h1>{{ title }}</h1>
+        <p class="con">{{ content }}</p>
+        <button @click="change">Podmień dane</button>
+        <div class="main">
+            <div class="comp5">
+                <test-component v-bind:data-head="header" v-bind:data-name="firstName" v-bind:data-age="age">
+                </test-component>
+            </div>
+            <div class="comp5">
+                <test-component v-bind:data-head="header" v-bind:data-name="firstName" v-bind:data-age="age">
+                </test-component>
+            </div>
+            <div class="comp5">
+                <test-component v-bind:data-head="header" v-bind:data-name="firstName" v-bind:data-age="age">
+                </test-component>
+            </div>
+        </div>
+    </div>
+    <script>
+        const TestComponent = {
+            template: `
+                <h3>{{dataHead}}</h3>
+                <p>{{dataName}}</p>
+                <p>{{dataAge}}</p>
+                `,
+            props: ["dataHead", 'dataName', 'dataAge']
+        }
+
+        Vue.createApp({
+
+            data() {
+                return {
+                    title: "05. Komponenty",
+                    content: "komunikacja rodzic (aplikacja) -> dziecko (komponent) => zmiana prop przez aplikację",
+                    header: "default header",
+                    firstName: "default name",
+                    age: "defaut age"
+                }
+            },
+            methods: {
+                change() {
+                    this.header = 'Wizytówka'
+                    this.firstName = 'Jan Nowak'
+                    this.age = '23'
+                }
+            },
+            components: {
+                'test-component': TestComponent
+            }
+        }).mount("#app")
+
+    </script>
+</body>
+
+</html>

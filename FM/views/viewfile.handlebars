@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Viewer</title>
+    <link rel="stylesheet" href="/styles/style_viewfile.css" type="text/css">
+</head>
+
+<body>
+    <div id="all">
+        <div id="text">
+            <div id="counter_linii">
+                {{#each fileLines}}
+                {{lineCounter @index}}<br>
+                {{/each}}
+            </div>
+            <div id="text_arr">
+                <h1 id="fileName">{{fileName}}</h1>
+                <div id="file_cont">
+                    <form action="/zapisz_ustawienia" method="post">
+                        <input type="hidden" name="fileName" value="{{fileName}}">
+                        <textarea name="fileContent" rows="10" cols="50">{{{fileContent}}}</textarea>
+                        <button type="submit">Zapisz</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

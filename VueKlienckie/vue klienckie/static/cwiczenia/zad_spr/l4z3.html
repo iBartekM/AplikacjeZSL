@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/zad.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app">
+        <input type="checkbox" v-model="mysz" true-value="tak" false-value="nie" />
+        <input type="checkbox" v-model="laptop" true-value="tak" false-value="nie" />
+        <input type="checkbox" v-model="pc" true-value="tak" false-value="nie" />
+        <input type="radio" v-model="dostawa" value="kurier" />
+        <input type="radio" v-model="dostawa" value="kurier" />
+        <input type="radio" v-model="dostawa" value="kurier" />
+        <input type="checkbox" v-model="potw" value="potw">
+        <button>Wyślij</button>
+    </div>
+
+    <script>
+
+        const app = Vue.createApp({
+
+            data() {
+                return {
+                   mysz: 'Myszka',
+                   laptop: 'Laptop',
+                   pc: 'PC',
+                   kur: 'Kurier',
+                   pocz: 'Poczta',
+                   os: 'Osobiście',
+                   potw: 'Potwierdzenie'
+                }
+            },
+            methods: {
+
+            },
+            computed: {
+                
+            }
+        }).mount("#app")
+
+    </script>
+</body>
+
+</html>

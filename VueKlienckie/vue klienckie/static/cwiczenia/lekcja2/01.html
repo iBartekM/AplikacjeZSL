@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app">
+        <h1>{{ title }}</h1>
+        <p>{{ content }}</p>
+        <p class="list">cw 1</p>
+        <ul>
+            <li v-for="item in array">{{item}}</li>
+        </ul>
+        <hr>
+        <p class="list">cw 2</p>
+        <div class="d1">
+            <ul>
+                <li v-for="item in array">{{item}}</li>
+            </ul>
+            <ul>
+                <li v-for="item of array2">{{item}}</li>
+            </ul>
+            <ul>
+                <li v-for="(item,i) in array2">{{i}}:{{item}}</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <script>
+         const app=Vue.createApp({
+
+            data() {
+                return {
+                    array: [1, 2, 3, 4, 5],
+                    array2: ["d", "b", "c", "a"],
+                    title: "01: Dyrektywy VueJS",
+                    content: "Dyrektywa v-for - iteracja po wartosciach tablicy - wiązanie dwukierunkowe"
+                }
+            }
+        }).mount("#app")
+
+    </script>
+</body>
+
+</html>

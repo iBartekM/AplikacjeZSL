@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #srodek {
+            margin: auto;
+            width: 420px;
+            height: 420px;
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        #czas {
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<script>
+    function obrazek(czas) {
+        // Ustaw h1 z odpowiednim czasem
+        document.getElementById('czas').innerHTML = '<h1>' + czas + 's</h1>';
+
+        // Funkcja do losowego mieszania obrazków w tablicy
+        function random_obraz(array) {
+            let currentIndex = array.length, randomIndex;
+
+            while (currentIndex !== 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+            }
+
+            return array;
+        }
+
+        // Tablica, która przechowuje informacje o odkrytych obrazkach
+        let odkryte = [];
+        // Zmienna śledząca, czy trwa porównywanie odkrytych obrazków
+        let porownywanie = false;
+
+        // Funkcja do ukrywania odkrytych obrazków po krótkim czasie
+        function ukryjObrazki(id1, id2) {
+            setTimeout(function () {
+                let obraz1 = document.getElementById(id1);
+                let obraz2 = document.getElementById(id2);
+                obraz1.src = 'img/0.jpg';
+                obraz2.src = 'img/0.jpg';
+                porownywanie = false; // Resetujemy flagę po ukryciu obrazków
+            }, 1000);
+        }
+
+        // Tablica z adresami obrazków przed ich losowym rozmieszczeniem
+        var table = ['img/1.jpg', 'img/2.jpg', 'img/3.jpg', 'img/4.jpg', 'img/5.jpg', 'img/6.jpg', 'img/7.jpg', 'img/8.jpg',
+            'img/1.jpg', 'img/2.jpg', 'img/3.jpg', 'img/4.jpg', 'img/5.jpg', 'img/6.jpg', 'img/7.jpg', 'img/8.jpg'
+        ];
+
+        // Mieszamy obrazki
+        table = random_obraz(table);
+
+        // Iterujemy przez wszystkie miejsca, gdzie mogą być umieszczone obrazki
+        for (let i = 1; i <= 16; i++) {
+            let obraz = document.getElementById(i.toString());
+            obraz.onclick = function () {
+                // Sprawdzamy warunki przed odkryciem obrazka
+                if (!porownywanie && odkryte.length < 2 && !odkryte.includes(i) && obraz.src.includes('img/0.jpg')) {
+                    console.log(i.toString());
+                    obraz.src = table[i - 1];
+                    obraz.style.width = '102px';
+
+                    // Dodajemy odkryty obrazek do tablicy odkrytych
+                    odkryte.push({ id: i, img: obraz.src });
+
+                    // Sprawdzamy, czy mamy dwie odkryte karty do porównania
+                    if (odkryte.length === 2) {
+                        porownywanie = true; // Ustawiamy flagę, aby zablokować kolejne kliknięcia podczas porównywania
+
+                        // Sprawdzamy, czy obrazki są identyczne
+                        if (odkryte[0].img === odkryte[1].img) {
+                            odkryte = []; // Czyścimy tablicę odkrytych, bo obrazki pasują
+                            porownywanie = false; // Resetujemy flagę
+                        } else {
+                            ukryjObrazki(odkryte[0].id, odkryte[1].id); // Ukrywamy obrazki, bo nie pasują do siebie
+                            odkryte = []; // Czyścimy tablicę odkrytych
+                        }
+                    }
+                } else {
+                    console.log("Można kliknąć tylko dwie karty jednocześnie lub obrazek jest już odkryty.");
+                }
+            };
+        }
+    }
+
+</script>
+
+<body>
+    <div id="czas"></div>
+    <div id="srodek">
+        <img src="img/0.jpg" id="1">
+        <img src="img/0.jpg" id="2">
+        <img src="img/0.jpg" id="3">
+        <img src="img/0.jpg" id="4">
+        <img src="img/0.jpg" id="5">
+        <img src="img/0.jpg" id="6">
+        <img src="img/0.jpg" id="7">
+        <img src="img/0.jpg" id="8">
+        <img src="img/0.jpg" id="9">
+        <img src="img/0.jpg" id="10">
+        <img src="img/0.jpg" id="11">
+        <img src="img/0.jpg" id="12">
+        <img src="img/0.jpg" id="13">
+        <img src="img/0.jpg" id="14">
+        <img src="img/0.jpg" id="15">
+        <img src="img/0.jpg" id="16">
+    </div>
+    <button onclick="obrazek(30)">30 sekund</button>
+    <button onclick="obrazek(60)">60 sekund</button>
+    <button onclick="obrazek(90)">90 sekund</button>
+</body>
+
+</html>

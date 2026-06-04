@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: auto auto auto auto auto auto auto auto auto auto;
+            width: 500px;
+            height: 500px;
+            position: relative;
+        }
+
+        .grid-item {
+            border: 1px solid black;
+            text-align: center;
+            height: 50px;
+            position: relative;
+        }
+
+        .grid-container-1 {
+            display: grid;
+            grid-template-columns: auto auto auto auto auto auto auto auto auto auto;
+            width: 500px;
+            height: 500px;
+            margin-left: 1000px;
+            margin-bottom: 500px;
+            position: relative;
+
+        }
+    </style>
+    <script>
+        function statek() {
+            let a = Math.floor(Math.random() * 100 + 1);
+            console.log(a);
+            function getRandomInt(max) {
+                return Math.floor(Math.random() * max);
+            }
+            let rot = getRandomInt(2)
+            console.log(rot);
+            if (rot == 1) {
+                console.log('poziom');
+                for (let i = 0; i < 4; i++) {
+                    if (a + i < 10) {
+                        document.getElementById(a + i).style.backgroundColor = 'red'
+                    }
+                }
+            }
+            else {
+                console.log('pion');
+            }
+        }
+
+
+    </script>
+</head>
+
+<body onload="statek()">
+    <div class="grid-container">
+        <div id='1' class="grid-item"></div>
+        <div id="2" class="grid-item"></div>
+        <div id="3" class="grid-item"></div>
+        <div id="4" class="grid-item"></div>
+        <div id="5" class="grid-item"></div>
+        <div id="6" class="grid-item"></div>
+        <div id="7" class="grid-item"></div>
+        <div id="8" class="grid-item"></div>
+        <div id="9" class="grid-item"></div>
+        <div id="10" class="grid-item"></div>
+        <div id='11' class="grid-item"></div>
+        <div id="12" class="grid-item"></div>
+        <div id="13" class="grid-item"></div>
+        <div id="14" class="grid-item"></div>
+        <div id="15" class="grid-item"></div>
+        <div id="16" class="grid-item"></div>
+        <div id="17" class="grid-item"></div>
+        <div id="18" class="grid-item"></div>
+        <div id="19" class="grid-item"></div>
+        <div id="20" class="grid-item"></div>
+        <div id='21' class="grid-item"></div>
+        <div id="22" class="grid-item"></div>
+        <div id="23" class="grid-item"></div>
+        <div id="24" class="grid-item"></div>
+        <div id="25" class="grid-item"></div>
+        <div id="26" class="grid-item"></div>
+        <div id="27" class="grid-item"></div>
+        <div id="28" class="grid-item"></div>
+        <div id="29" class="grid-item"></div>
+        <div id="30" class="grid-item"></div>
+        <div id='31' class="grid-item"></div>
+        <div id="32" class="grid-item"></div>
+        <div id="33" class="grid-item"></div>
+        <div id="34" class="grid-item"></div>
+        <div id="35" class="grid-item"></div>
+        <div id="36" class="grid-item"></div>
+        <div id="37" class="grid-item"></div>
+        <div id="38" class="grid-item"></div>
+        <div id="39" class="grid-item"></div>
+        <div id="40" class="grid-item"></div>
+        <div id='41' class="grid-item"></div>
+        <div id="42" class="grid-item"></div>
+        <div id="43" class="grid-item"></div>
+        <div id="44" class="grid-item"></div>
+        <div id="45" class="grid-item"></div>
+        <div id="46" class="grid-item"></div>
+        <div id="47" class="grid-item"></div>
+        <div id="48" class="grid-item"></div>
+        <div id="49" class="grid-item"></div>
+        <div id="50" class="grid-item"></div>
+        <div id='51' class="grid-item"></div>
+        <div id="52" class="grid-item"></div>
+        <div id="53" class="grid-item"></div>
+        <div id="54" class="grid-item"></div>
+        <div id="55" class="grid-item"></div>
+        <div id="56" class="grid-item"></div>
+        <div id="57" class="grid-item"></div>
+        <div id="58" class="grid-item"></div>
+        <div id="59" class="grid-item"></div>
+        <div id="60" class="grid-item"></div>
+        <div id='61' class="grid-item"></div>
+        <div id="62" class="grid-item"></div>
+        <div id="63" class="grid-item"></div>
+        <div id="64" class="grid-item"></div>
+        <div id="65" class="grid-item"></div>
+        <div id="66" class="grid-item"></div>
+        <div id="67" class="grid-item"></div>
+        <div id="68" class="grid-item"></div>
+        <div id="69" class="grid-item"></div>
+        <div id="70" class="grid-item"></div>
+        <div id='71' class="grid-item"></div>
+        <div id="72" class="grid-item"></div>
+        <div id="73" class="grid-item"></div>
+        <div id="74" class="grid-item"></div>
+        <div id="75" class="grid-item"></div>
+        <div id="76" class="grid-item"></div>
+        <div id="77" class="grid-item"></div>
+        <div id="78" class="grid-item"></div>
+        <div id="79" class="grid-item"></div>
+        <div id="80" class="grid-item"></div>
+        <div id='81' class="grid-item"></div>
+        <div id="82" class="grid-item"></div>
+        <div id="83" class="grid-item"></div>
+        <div id="84" class="grid-item"></div>
+        <div id="85" class="grid-item"></div>
+        <div id="86" class="grid-item"></div>
+        <div id="87" class="grid-item"></div>
+        <div id="88" class="grid-item"></div>
+        <div id="89" class="grid-item"></div>
+        <div id="90" class="grid-item"></div>
+        <div id='91' class="grid-item"></div>
+        <div id="92" class="grid-item"></div>
+        <div id="93" class="grid-item"></div>
+        <div id="94" class="grid-item"></div>
+        <div id="95" class="grid-item"></div>
+        <div id="96" class="grid-item"></div>
+        <div id="97" class="grid-item"></div>
+        <div id="98" class="grid-item"></div>
+        <div id="99" class="grid-item"></div>
+        <div id="100" class="grid-item"></div>
+    </div>
+    <div class="grid-container-1">
+        <div id='1b' class="grid-item"></div>
+        <div id="2b" class="grid-item"></div>
+        <div id="3b" class="grid-item"></div>
+        <div id="4b" class="grid-item"></div>
+        <div id="5b" class="grid-item"></div>
+        <div id="6b" class="grid-item"></div>
+        <div id="7b" class="grid-item"></div>
+        <div id="8b" class="grid-item"></div>
+        <div id="9b" class="grid-item"></div>
+        <div id="10b" class="grid-item"></div>
+        <div id='11b' class="grid-item"></div>
+        <div id="12b" class="grid-item"></div>
+        <div id="13b" class="grid-item"></div>
+        <div id="14b" class="grid-item"></div>
+        <div id="15b" class="grid-item"></div>
+        <div id="16b" class="grid-item"></div>
+        <div id="17b" class="grid-item"></div>
+        <div id="18b" class="grid-item"></div>
+        <div id="19b" class="grid-item"></div>
+        <div id="20b" class="grid-item"></div>
+        <div id='21b' class="grid-item"></div>
+        <div id="22b" class="grid-item"></div>
+        <div id="23b" class="grid-item"></div>
+        <div id="24b" class="grid-item"></div>
+        <div id="25b" class="grid-item"></div>
+        <div id="26b" class="grid-item"></div>
+        <div id="27b" class="grid-item"></div>
+        <div id="28b" class="grid-item"></div>
+        <div id="29b" class="grid-item"></div>
+        <div id="30b" class="grid-item"></div>
+        <div id='31b' class="grid-item"></div>
+        <div id="32b" class="grid-item"></div>
+        <div id="33b" class="grid-item"></div>
+        <div id="34b" class="grid-item"></div>
+        <div id="35b" class="grid-item"></div>
+        <div id="36b" class="grid-item"></div>
+        <div id="37b" class="grid-item"></div>
+        <div id="38b" class="grid-item"></div>
+        <div id="39b" class="grid-item"></div>
+        <div id="40b" class="grid-item"></div>
+        <div id='41b' class="grid-item"></div>
+        <div id="42b" class="grid-item"></div>
+        <div id="43b" class="grid-item"></div>
+        <div id="44b" class="grid-item"></div>
+        <div id="45b" class="grid-item"></div>
+        <div id="46b" class="grid-item"></div>
+        <div id="47b" class="grid-item"></div>
+        <div id="48b" class="grid-item"></div>
+        <div id="49b" class="grid-item"></div>
+        <div id="50b" class="grid-item"></div>
+        <div id='51b' class="grid-item"></div>
+        <div id="52b" class="grid-item"></div>
+        <div id="53b" class="grid-item"></div>
+        <div id="54b" class="grid-item"></div>
+        <div id="55b" class="grid-item"></div>
+        <div id="56b" class="grid-item"></div>
+        <div id="57b" class="grid-item"></div>
+        <div id="58b" class="grid-item"></div>
+        <div id="59b" class="grid-item"></div>
+        <div id="60b" class="grid-item"></div>
+        <div id='61b' class="grid-item"></div>
+        <div id="62b" class="grid-item"></div>
+        <div id="63b" class="grid-item"></div>
+        <div id="64b" class="grid-item"></div>
+        <div id="65b" class="grid-item"></div>
+        <div id="66b" class="grid-item"></div>
+        <div id="67b" class="grid-item"></div>
+        <div id="68b" class="grid-item"></div>
+        <div id="69b" class="grid-item"></div>
+        <div id="70b" class="grid-item"></div>
+        <div id='71b' class="grid-item"></div>
+        <div id="72b" class="grid-item"></div>
+        <div id="73b" class="grid-item"></div>
+        <div id="74b" class="grid-item"></div>
+        <div id="75b" class="grid-item"></div>
+        <div id="76b" class="grid-item"></div>
+        <div id="77b" class="grid-item"></div>
+        <div id="78b" class="grid-item"></div>
+        <div id="79b" class="grid-item"></div>
+        <div id="80b" class="grid-item"></div>
+        <div id='81b' class="grid-item"></div>
+        <div id="82b" class="grid-item"></div>
+        <div id="83b" class="grid-item"></div>
+        <div id="84b" class="grid-item"></div>
+        <div id="85b" class="grid-item"></div>
+        <div id="86b" class="grid-item"></div>
+        <div id="87b" class="grid-item"></div>
+        <div id="88b" class="grid-item"></div>
+        <div id="89b" class="grid-item"></div>
+        <div id="90b" class="grid-item"></div>
+        <div id='91b' class="grid-item"></div>
+        <div id="92b" class="grid-item"></div>
+        <div id="93b" class="grid-item"></div>
+        <div id="94b" class="grid-item"></div>
+        <div id="95b" class="grid-item"></div>
+        <div id="96b" class="grid-item"></div>
+        <div id="97b" class="grid-item"></div>
+        <div id="98b" class="grid-item"></div>
+        <div id="99b" class="grid-item"></div>
+        <div id="100b" class="grid-item"></div>
+    </div>
+</body>
+
+</html>

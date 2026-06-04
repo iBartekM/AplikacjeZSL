@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app">
+        <h1 v-html="title"></h1>
+        <p v-html="content"></p>
+        <a :href="onet_url">ONET
+            <br>
+            <img :width="img_width" :height="img_height" :src="img_src" />
+    </div>
+    <script>
+        Vue.createApp({
+            data() {
+                return {
+                    onet_url: "http://onet.pl",
+                    img_width: 200,
+                    img_height: 100,
+                    img_src: "/gfx/google.png",
+                    title: "05: Dyrektywa VueJS",
+                    content: 'Dyrektywa v-bind - działa na atrybutach tagów HTML, ma wersję skróconą ( dwukropek :) oraz aktualizację po zmianie wartości'
+                }
+            }
+        }).mount("#app")
+    </script>
+</body>
+
+</html>

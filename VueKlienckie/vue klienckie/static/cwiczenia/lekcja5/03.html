@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app">
+        <h1>{{ title }}</h1>
+        <p class="con">{{ content }}</p>
+        <div class="main">
+            <comp-a prop-head="Nagłówek wizytówki" prop-name="Jacek" prop-sname="Nowak" prop-age="30"
+                prop-job="Kierowca" class="comp4"> </comp-a>
+            <comp-a prop-head="Nagłówek wizytówki" prop-name="Adam" prop-sname="Kowalski" prop-age="18"
+                    prop-job="Manager" class="comp4"> </comp-a>
+            <comp-a prop-head="Nagłówek wizytówki" prop-name="Joanna" prop-sname="Pestka" prop-age="40"
+                        prop-job="Księgowa" class="comp4">
+                    </comp-a>
+        </div>
+    </div>
+    <script>
+        const ComponentA = {
+
+            template: `
+                <div>
+                    <h3>{{dataHead}}</h3>
+                    <p>Imię: {{ dataName }}</p>
+                    <p>Nazwisko: {{ dataSname }}</p>
+                    <p>Wiek: {{ dataAge }}</p>
+                    <p>Zawód: {{ dataJob }}</p>
+                </div>
+
+`,
+
+            props: ["propHead", "propName", "propSname", "propAge", "propJob"],
+
+            data() {
+                return {
+                    dataHead: this.propHead,
+                    dataName: this.propName,
+                    dataSname: this.propSname,
+                    dataAge: this.propAge,
+                    dataJob: this.propJob
+                }
+            }
+        };
+        Vue.createApp({
+
+            data() {
+                return {
+                    title: "03. Komponenty",
+                    content: "props -> dane przekazywane z aplikacji Vue do kompnentu"
+                }
+            },
+            methods: {},
+            components: {
+                "comp-a": ComponentA
+            }
+        }).mount("#app")
+
+    </script>
+</body>
+
+</html>

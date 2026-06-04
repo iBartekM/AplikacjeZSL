@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app">
+        <h1>{{ title }}</h1>
+        <p class="con">{{ content }}</p>
+        <div class="main">
+            <div class="dm">
+                <p>cw 01 - kliknij diva</p>
+                <div v-on:click="onClick">CLICK ME!</div>
+                <p>cw 02 - wartość (value) z selecta</p>
+                <div class="br">
+                    <select v-on:change="onChange">
+                           <option>[wybierz]</option>
+                           <option>option 1</option>
+                           <option>option 2</option>
+                    </select>
+                    <div class="sel">{{ selected }}</div>
+                </div>
+                <p>cw 03 - wartość (value) z range</p>
+                <div class="br">
+                    <input type="range" v-on:input="onInput" min="0" max="100">
+                    <div>{{ range }}</div>
+                </div>
+            </div>
+            <div class="dm">
+                <p>cw 04 - wartość (value) z checkboxa</p>
+                <div class="br">
+                    <input type="checkbox" v-on:click="onCheckbox">
+                    <div class="sel">{{ check }}</div>
+                </div>
+                <p>cw 05 - klik button</p>
+                <div class="br">
+                    <button v-on:click="onButtonClick">button1 - powiększa wartość licznika</button>
+                    <div class="sel">{{ num }}</div>
+                </div>
+                <p>cw 06 - klik button</p>
+                <div class="br">
+                    <button v-on:click="onButtonClick2">button2 - liczy 2 do poętgi licznika</button>
+                    <div class="sel"> {{ num2 }} </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <script>
+        const app = Vue.createApp({
+
+            data() {
+                return {
+                    title: "01: Events - simple",
+                    content: "events -> zapis zdarzenia v-on:click jest równoważny @click",
+                    selected: "not selected",
+                    range: "",
+                    check: "",
+                    num: 0,
+                }
+            },
+            methods: {
+                onClick() {
+                    alert('klik')
+                },
+
+                onChange(e) {
+                    this.selected = e.target.value
+                },
+
+                onCheckbox(e) {
+                    this.check = e.target.checked
+                },
+
+                onInput(e) {
+                    this.range = e.target.value
+                },
+
+                onButtonClick(e) {
+                    this.num = e.target.value++
+                },
+
+                onButtonClick2(e) {
+                   
+                }
+            },
+        }).mount("#app")
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #lewo {
+            height: 300px;
+            width: 33%;
+            float: left;
+            position: relative;
+        }
+
+        #srodek {
+            width: 420px;
+            height: 420px;
+            position: relative;
+        }
+
+        #czas {
+            width: 420px;
+            height: 50px;
+            margin-top: 50px;
+            margin-bottom: 10px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            position: relative;
+        }
+
+        #progressBar {
+            width: 420px;
+            height: 50px;
+            margin-left: 0px;
+            margin-bottom: 40px;
+            background-color: #ddd;
+            overflow: hidden;
+            display: none;
+        }
+
+        #progressBarInner {
+            height: 100%;
+            background-color: blue;
+            transition: width 0.01s linear;
+            text-align: center;
+            line-height: 50px;
+            color: white;
+        }
+
+        #center {
+            margin-left: 800px;
+            height: 300px;
+            width: 33%;
+            position: relative;
+        }
+
+        #k1 {
+            text-decoration: none;
+            color: black;
+            text-align: center;
+            height: 100px;
+            width: 100px;
+            border: 1px solid black;
+            margin-left: 160px;
+            margin-bottom: 50px;
+            background-color: gray;
+            display: none;
+        }
+
+        #s30 {
+            margin-top: 50px;
+            width: 200px;
+            height: 300px;
+            border: 2px solid black;
+            position: absolute;
+            overflow: auto;
+        }
+
+        #s60 {
+            margin-top: 50px;
+            margin-left: 200px;
+            width: 200px;
+            height: 300px;
+            border: 2px solid black;
+            position: absolute;
+            overflow: auto;
+        }
+
+        #s90 {
+            margin-top: 50px;
+            margin-left: 400px;
+            width: 200px;
+            height: 300px;
+            border: 2px solid black;
+            position: absolute;
+            overflow: auto;
+        }
+
+        #user {
+            margin-left: 900px;
+        }
+
+        #s301 {
+            border: 2px solid black;
+            width: 200px;
+            height: 50px;
+            position: absolute;
+            border-bottom: none;
+            text-align: center;
+        }
+
+        #s601 {
+            margin-left: 200px;
+            border: 2px solid black;
+            width: 200px;
+            height: 50px;
+            position: absolute;
+            border-bottom: none;
+            text-align: center;
+        }
+
+        #s901 {
+            margin-left: 400px;
+            border: 2px solid black;
+            width: 200px;
+            height: 50px;
+            position: absolute;
+            border-bottom: none;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        let timeLimit = 30000; // Domyślny czas limitu dla gry
+        let startTime; // Czas rozpoczęcia odliczania
+        let timerInterval; // Interwał odświeżania czasu
+        let progressBarVisible = false; // Flaga widoczności paska postępu
+        let gameActive = true; // Flaga aktywności gry
+        let odkryte1 = []; // Tabela do przechowywania indeksów odkrytych par
+
+        // Pobranie linku bieżącej strony
+        const currentPageLink = window.location.href;
+
+        // Sprawdzenie, czy link istnieje
+        if (currentPageLink) {
+            // Przeszukanie linku w celu znalezienia wartości czasu limitu
+            timeLimit = currentPageLink[37] * 10000; // Określenie czasu limitu z linku
+        } else {
+            alert("Błąd: Brak linku strony.");
+        }
+
+
+
+        // Funkcja do ustawiania ciastka
+        function setCookie(name, value, days) {
+            const expires = new Date();
+            expires.setTime(expires.getTime() + days * 24 * 60 * 60 * 1000);
+            document.cookie = `${name}=${value};expires=${expires.toUTCString()};path=/`;
+        }
+
+        // Funkcja do pobierania ciastka
+        function getCookie(name) {
+            const cookieName = `${name}=`;
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                let cookie = cookies[i];
+                while (cookie.charAt(0) === ' ') {
+                    cookie = cookie.substring(1);
+                }
+                if (cookie.indexOf(cookieName) === 0) {
+                    return JSON.parse(cookie.substring(cookieName.length, cookie.length));
+                }
+            }
+            return null;
+        }
+        let trybGry;
+        if (currentPageLink[37] === '3') {
+            trybGry = 30;
+        } else if (currentPageLink[37] === '6') {
+            trybGry = 60;
+        } else if (currentPageLink[37] === '9') {
+            trybGry = 90;
+        }
+
+        function checkForCookies() {
+            const userData = getCookie("userData")
+
+            if (userData) {
+                // Dodane wyświetlanie czasu w odpowiednich divach
+
+                // Dodawanie danych do odpowiednich tablic
+                let data30 = []
+                let data60 = []
+                let data90 = []
+
+                for (let i = 0; i < userData.length; i++) {
+                    if (userData[i].mode == 30) {
+                        data30.push(userData[i])
+                    } else if (userData[i].mode == 60) {
+                        data60.push(userData[i])
+                    } else if (userData[i].mode == 90) {
+                        data90.push(userData[i])
+                    }
+                }
+
+                // Sortowanie danych
+                const sortedData30 = data30.sort((a, b) => {
+                    const aMinutes = parseInt(a.userTime.substr(0, 2))
+                    const aSeconds = parseInt(a.userTime.substr(3, 4))
+                    const aMiliseconds = parseInt(a.userTime.substr(6))
+                    const aTime = aMinutes * 60000 + aSeconds * 1000 + aMiliseconds
+
+                    console.log(a.userTime);
+                    console.log(aMinutes, aSeconds, aMiliseconds);
+
+                    const bMinutes = parseInt(b.userTime.substr(0, 2))
+                    const bSeconds = parseInt(b.userTime.substr(3, 4))
+                    const bMiliseconds = parseInt(b.userTime.substr(6))
+                    const bTime = bMinutes * 60000 + bSeconds * 1000 + bMiliseconds
+
+                    return aTime - bTime
+                })
+
+                const sortedData60 = data60.sort((a, b) => {
+                    const aMinutes = parseInt(a.userTime.substr(0, 2))
+                    const aSeconds = parseInt(a.userTime.substr(3, 4))
+                    const aMiliseconds = parseInt(a.userTime.substr(6))
+                    const aTime = aMinutes * 60000 + aSeconds * 1000 + aMiliseconds
+
+                    const bMinutes = parseInt(b.userTime.substr(0, 2))
+                    const bSeconds = parseInt(b.userTime.substr(3, 4))
+                    const bMiliseconds = parseInt(b.userTime.substr(6))
+                    const bTime = bMinutes * 60000 + bSeconds * 1000 + bMiliseconds
+
+                    return aTime - bTime
+                })
+
+                const sortedData90 = data90.sort((a, b) => {
+                    const aMinutes = parseInt(a.userTime.substr(0, 2))
+                    const aSeconds = parseInt(a.userTime.substr(3, 4))
+                    const aMiliseconds = parseInt(a.userTime.substr(6))
+                    const aTime = aMinutes * 60000 + aSeconds * 1000 + aMiliseconds
+
+                    const bMinutes = parseInt(b.userTime.substr(0, 2))
+                    const bSeconds = parseInt(b.userTime.substr(3, 4))
+                    const bMiliseconds = parseInt(b.userTime.substr(6))
+                    const bTime = bMinutes * 60000 + bSeconds * 1000 + bMiliseconds
+
+                    return aTime - bTime
+                })
+
+                // Wyświetlanie danych
+                let text30 = []
+                let text60 = []
+                let text90 = []
+
+                for (let i = 0; i < sortedData30.length; i++) {
+                    text30.push(`Nick: ${decodeURIComponent(sortedData30[i].userNick)}, Czas: ${sortedData30[i].userTime} <br />`)
+                }
+                for (let i = 0; i < sortedData60.length; i++) {
+                    text60.push(`Nick: ${decodeURIComponent(sortedData60[i].userNick)}, Czas: ${sortedData60[i].userTime} <br />`)
+                }
+                for (let i = 0; i < sortedData90.length; i++) {
+                    text90.push(`Nick: ${decodeURIComponent(sortedData90[i].userNick)}, Czas: ${sortedData90[i].userTime} <br />`)
+                }
+
+                document.getElementById('s30').innerHTML = text30.join('');
+                document.getElementById('s60').innerHTML = text60.join('');
+                document.getElementById('s90').innerHTML = text90.join('');
+            }
+        }
+
+        function createTable(trybGry) {
+            const tableId = `wynikiTable${trybGry}`;
+            const tableContainer = document.getElementById('lewo');
+            const newTable = document.createElement('table');
+            newTable.id = tableId;
+            newTable.innerHTML = `
+                <thead>
+                    <tr>
+                        <th>Nick</th>
+                        <th>Czas</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            `;
+            tableContainer.appendChild(newTable);
+            return newTable;
+        }
+        // Inicjalizacja zmiennych
+
+        obrazek(); // Inicjalizacja gry
+
+        function obrazek() {
+            // Ustawienie początkowego tekstu na planszy
+            if (currentPageLink[37] === '3') {
+                document.getElementById('czas').textContent = 'MEMORY (30[s])'
+            }
+            if (currentPageLink[37] === '6') {
+                document.getElementById('czas').textContent = 'MEMORY (60[s])'
+            }
+            if (currentPageLink[37] === '9') {
+                document.getElementById('czas').textContent = 'MEMORY (90[s])'
+            }
+
+            // Funkcja do losowego układania obrazków
+            function random_obraz(array) {
+                let currentIndex = array.length, randomIndex;
+
+                while (currentIndex !== 0) {
+                    randomIndex = Math.floor(Math.random() * currentIndex);
+                    currentIndex--;
+                    [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+                }
+
+                return array;
+            }
+
+            let odkryte = [];
+            let porownywanie = false;
+            let odliczanieRozpoczete = false;
+            let numerPary = 1; // Numer pary, zaczynamy od 1
+
+            // Funkcja do ukrywania dwóch niepasujących obrazków
+            function ukryjObrazki(id1, id2) {
+                setTimeout(function () {
+                    let obraz1 = document.getElementById(id1);
+                    let obraz2 = document.getElementById(id2);
+                    obraz1.src = 'img/0.jpg';
+                    obraz2.src = 'img/0.jpg';
+                    porownywanie = false;
+                }, 1000);
+            }
+
+            // Funkcja sprawdzająca, czy wszystkie pary zostały znalezione
+            function czyWszystkieParyZnalezione() {
+                return odkryte.length === 16;
+            }
+            document.getElementById('sub').onclick = function nickname() {
+                nick = document.getElementById('nickname').value;
+                console.log(nick);
+                document.getElementById('user').style.display = 'none';
+            }
+
+            // Funkcja wywoływana po znalezieniu wszystkich par
+            function wygrana() {
+                clearInterval(timerInterval);
+                document.getElementById('k1').style.display = 'block'; // Usuń tę linię, aby przycisk zawsze był widoczny
+                const now = new Date();
+                const elapsedTime = now - startTime;
+                const remainingTime = Math.max(timeLimit - elapsedTime, 0);
+
+                const minutes = Math.floor(elapsedTime / 60000);
+                const seconds = Math.floor((elapsedTime % 60000) / 1000);
+                const milliseconds = elapsedTime % 1000;
+
+                const formattedTime = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}.${milliseconds.toString().padStart(3, '0')}`;
+                let trybGry;
+                if (currentPageLink[37] === '3') {
+                    trybGry = 30;
+                } else if (currentPageLink[37] === '6') {
+                    trybGry = 60;
+                } else if (currentPageLink[37] === '9') {
+                    trybGry = 90;
+                }
+                console.log(nick);
+
+                // Zapisanie nicku i czasu jako ciastko na 365 dni
+                if (nick !== '') {
+                    if (!document.cookie) {
+                        // Dodanie gry do cookies za pierwszym razem
+                        const userDataArray = [{ userNick: encodeURIComponent(nick), userTime: formattedTime, mode: trybGry }]
+                        setCookie('userData', JSON.stringify(userDataArray), 365)
+                    } else {
+                        // Dodanie gry do cookies
+                        const userDataArray = JSON.parse(document.cookie.replace("userData=", ''))
+                        userDataArray.push({ userNick: encodeURIComponent(nick), userTime: formattedTime, mode: trybGry })
+                        setCookie('userData', JSON.stringify(userDataArray), 365)
+                    }
+
+                    // Wyświetlenie wyników
+                    checkForCookies()
+                }
+
+                document.getElementById('k1').textContent = 'Zagraj jeszcze raz!';
+                document.getElementById('k1').style.display = 'block';
+                document.getElementById('progressBar').style.display = 'none';
+                gameActive = false;
+            }
+
+            // Funkcja sprawdzająca, czy każdy obrazek ma inny src niż "img/0.jpg"
+            function czyKazdyImgInny() {
+                for (let i = 1; i <= 16; i++) {
+                    let obraz = document.getElementById(i.toString());
+                    if (obraz.src.includes('img/0.jpg')) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+
+            // Funkcja do ukrywania wszystkich obrazków
+            function ukryjWszystkieObrazki() {
+                for (let i = 1; i <= 16; i++) {
+                    let obraz = document.getElementById(i.toString());
+                    obraz.src = 'img/0.jpg';
+                }
+            }
+
+            // Funkcja dodająca numer pary do tabeli odkrytych par
+            function dodajDoOdkryte1(numerPary) {
+                odkryte1.push(numerPary);
+                console.log(odkryte1);
+                console.log(odkryte1.length);
+                if (odkryte1.length === 8) {
+                    wygrana();
+                }
+            }
+
+            // Tablica z linkami do obrazków
+            var table = ['img/1.jpg', 'img/2.jpg', 'img/3.jpg', 'img/4.jpg', 'img/5.jpg', 'img/6.jpg', 'img/7.jpg', 'img/8.jpg',
+                'img/1.jpg', 'img/2.jpg', 'img/3.jpg', 'img/4.jpg', 'img/5.jpg', 'img/6.jpg', 'img/7.jpg', 'img/8.jpg'
+            ];
+
+            table = random_obraz(table); // Losowe ustawienie obrazków
+
+            // Ustawienie obrazków na planszy i dodanie zdarzenia kliknięcia
+            for (let i = 1; i <= 16; i++) {
+                let obraz = document.getElementById(i.toString());
+                obraz.src = 'img/0.jpg';
+                obraz.style.width = '102px';
+                obraz.onclick = function () {
+                    if (gameActive && !porownywanie) {
+                        if (!odkryte.length && !odliczanieRozpoczete) {
+                            startCountdown(timeLimit);
+                            odliczanieRozpoczete = true;
+                            progressBarVisible = true;
+                            document.getElementById('progressBar').style.display = 'block';
+                        }
+
+                        if (odkryte.length < 2 && !odkryte.includes(i) && obraz.src.includes('img/0.jpg')) {
+                            console.log(i.toString());
+                            obraz.src = table[i - 1];
+                            console.log(odkryte);
+                            obraz.style.width = '102px';
+
+                            odkryte.push({ id: i, img: obraz.src });
+
+                            if (odkryte.length === 2) {
+                                porownywanie = true;
+
+                                if (odkryte[0].img === odkryte[1].img) {
+                                    odkryte = [];
+                                    porownywanie = false;
+                                    dodajDoOdkryte1(numerPary);
+                                    numerPary++;
+                                } else {
+                                    ukryjObrazki(odkryte[0].id, odkryte[1].id);
+                                    odkryte = [];
+                                }
+                            }
+                        } else {
+                            console.log("Można kliknąć tylko dwie karty jednocześnie lub obrazek jest już odkryty.");
+                        }
+                    }
+                };
+            }
+        }
+
+        // Funkcja do rozpoczęcia odliczania czasu
+        function startCountdown(initialTime) {
+            startTime = new Date();
+            timerInterval = setInterval(updateTimer, 10);
+
+            function updateTimer() {
+                const now = new Date();
+                const elapsedTime = now - startTime;
+                const remainingTime = Math.max(initialTime - elapsedTime, 0);
+                const seconds = Math.floor(remainingTime / 1000);
+                const milliseconds = remainingTime % 1000;
+
+                // Obliczanie postępu paska
+                const progressPercent = (remainingTime / initialTime) * 100;
+                document.getElementById('progressBarInner').style.width = progressPercent + '%';
+                document.getElementById('progressBarInner').textContent = formatTime(seconds, milliseconds);
+
+                // Zakończenie gry po upływie czasu
+                if (remainingTime <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById('czas').textContent = "Koniec czasu!";
+                    document.getElementById('k1').textContent = 'Zagraj jeszcze raz!';
+                    document.getElementById('k1').style.display = 'block';
+                    document.getElementById('progressBar').style.display = 'none';
+                    gameActive = false;
+                }
+            }
+
+            // Funkcja do formatowania czasu
+            function formatTime(seconds, milliseconds) {
+                const minutes = Math.floor(seconds / 60);
+                seconds = seconds % 60;
+
+                return [
+                    minutes.toString().padStart(2, '0'),
+                    seconds.toString().padStart(2, '0'),
+                    milliseconds.toString().padStart(3, '0')
+                ].join(':');
+            }
+        }
+
+        // Dodanie zdarzenia kliknięcia dla przycisku "Zagraj jeszcze raz!"
+        document.getElementById('k1').addEventListener('click', function () {
+            odkryte1 = []; // Wyczyszczenie tabeli odkrytych par
+            obrazek();
+            gameActive = true;
+            document.getElementById('progressBarInner').style.width = '100%';
+            document.getElementById('progressBarInner').textContent = "MEMORY";
+            document.getElementById('progressBar').style.display = 'none';
+            document.getElementById('k1').style.display = 'none';
+            ukryjWszystkieObrazki();
+        });
+
+        // Ustawienie dodatkowego tekstu czasu w zależności od wartości z linku
+        if (currentPageLink[37] === '3') {
+            document.getElementById('czas').textContent = 'MEMORY (30[s])'
+        }
+        if (currentPageLink[37] === '6') {
+            document.getElementById('czas').textContent = 'MEMORY (60[s])'
+        }
+        if (currentPageLink[37] === '9') {
+            document.getElementById('czas').textContent = 'MEMORY (90[s])'
+        }
+        checkForCookies();
+    });
+</script>
+
+<body>
+    <div id="lewo">
+        <div id="s301">
+            <h2>Top 10 dla 30s</h2>
+        </div>
+        <div id="s601">
+            <h2>Top 10 dla 60s</h2>
+        </div>
+        <div id="s901">
+            <h2>Top 10 dla 90</h2>
+        </div>
+        <div id="s30"></div>
+        <div id="s60"></div>
+        <div id="s90"></div>
+    </div>
+    <div id="user"><input type='text' id="nickname" placeholder="Podaj nick" /><button type="submit"
+            id="sub">Prześlij</button></div>
+    <div id="center">
+        <div id="srodek2">
+            <div id="czas">MEMORY</div>
+            <div id="progressBar">
+                <div id="progressBarInner"></div>
+            </div>
+            <a id="k1" href="./index.html">Zagraj jeszcze raz!</a>
+            <div id="srodek">
+                <img src="img/0.jpg" id="1">
+                <img src="img/0.jpg" id="2">
+                <img src="img/0.jpg" id="3">
+                <img src="img/0.jpg" id="4">
+                <img src="img/0.jpg" id="5">
+                <img src="img/0.jpg" id="6">
+                <img src="img/0.jpg" id="7">
+                <img src="img/0.jpg" id="8">
+                <img src="img/0.jpg" id="9">
+                <img src="img/0.jpg" id="10">
+                <img src="img/0.jpg" id="11">
+                <img src="img/0.jpg" id="12">
+                <img src="img/0.jpg" id="13">
+                <img src="img/0.jpg" id="14">
+                <img src="img/0.jpg" id="15">
+                <img src="img/0.jpg" id="16">
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

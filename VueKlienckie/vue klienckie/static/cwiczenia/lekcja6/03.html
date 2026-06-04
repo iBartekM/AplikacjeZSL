@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lekcja 6 ćwiczenie 1</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <div id="app">
+        <h1>03.HTML templates</h1>
+        <h3>pass data to child component -> props</h3>
+        <comp prop-a="data in prop a" prop-b="data in prop b" v-bind:prop-c="digit" v-for="digit in array"
+            v-bind:prop-x="digit"></comp>
+    </div>
+    <template id="test">
+        <div class="divBlock blueBorder">
+            <h4>{{header}}</h4>
+            <p>{{propA}}</p>
+            <p>{{propB}}</p>
+            <p>{{propC}}</p>
+        </div>
+    </template>
+
+    <script>
+        const comp = {
+            template: "#test",
+            data() {
+                return {
+                    header: "to jest child-component",
+                    x: this.propX,
+                }
+            },
+            props: ["propA", "propB", "propX", "propC"]
+        }
+        //
+        const app = Vue.createApp({
+            data() {
+                return {
+                    array: [1, 2, 3],
+                }
+            },
+            methods: {
+
+            },
+            components: {
+                "comp": comp,
+            },
+        }).mount("#app")
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        /* ciastko sesyjne
+        document.cookie = "nazwa=zawartosc";
+        document.cookie = "nazwa=zawartoscNew";
+        document.cookie = "nazwa2=zawartosc2";
+        document.cookie = "dane_os=Maciej|176"; // 176   document.cookie.split("; ")[2].split("=")[1].split("|")[1]
+*/
+        // ciasko trwałe
+        let time = new Date(Date.now() + 1000 * 60 * 60 * 5).toUTCString(); // +5h
+        console.log(time);
+        document.cookie = "trwale=" + encodeURIComponent(";ąćłįįßį§ßį§st") + ";expires=" + time
+        // decodeURIComponent
+        console.log(document.cookie)
+    </script>
+</head>
+
+<body>
+
+</body>
+
+</html>

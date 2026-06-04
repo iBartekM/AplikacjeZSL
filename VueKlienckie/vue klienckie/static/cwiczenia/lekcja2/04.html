@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app">
+        <h1>{{ title }}</h1>
+        <p class="con">{{ content }}</p>
+        <p>tekst: {{text}}</p>
+        <p>length: {{length}}</p>
+        <hr>
+        <h2>długość tekstu: {{ getTextLength2() }}</h2>
+        <h2>długość tekstu: {{ getTextLength(text) }}</h2>
+        
+        <h2>długość tekstu wewnątrz znacznika HTML: {{ getTextLength(text) }}</h2>
+        <hr>
+        <p>wartość length zmieniła się na: {{length}} po wywołaniu funkcji</p>
+        <script>
+            const app = Vue.createApp({
+
+                data() {
+                    return {
+                        text: "to jest tekst",
+                        length: 0,
+                        title: "04: Funkcje",
+                        content: "Różne sposoby ich wywoływania"
+                    }
+                },
+                methods: {
+                    getTextLength(val) {
+                        return val.length
+                    },
+                    getTextLength2() {
+                        return this.text.length
+                    },
+                    getTextLengthWithHTML() {
+                        return "długość text: " + this.text.length
+                    },
+                    setLength(val) {
+                        this.length = val
+                    }
+                }
+            }).mount("#app")
+
+        </script>
+</body>
+
+</html>

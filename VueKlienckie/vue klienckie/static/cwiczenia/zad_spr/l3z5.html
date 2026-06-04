@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/zad.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app">
+        <table>
+            <tr v-for="(item,i) of products">
+                    <td>{{i}}</td>
+                   <td>{{item.product}}</td>
+                   <td>{{item.price}}</td>
+                <td @click="addToCart(item)">{{item.selected}}</td>
+                </tr>
+        </table>
+    </div>
+
+    <script>
+
+        const app = Vue.createApp({
+
+            data() {
+                return {
+                    products: [
+                       { product: "książka", price: 100, selected: "dodaj do koszyka" },
+                       { product: "płyta CD", price: 200, selected: "dodaj do koszyka" },
+                       { product: "mleko", price: 300, selected: "dodaj do koszyka" },
+                       { product: "buty", price: 400, selected: "dodaj do koszyka" },
+                    ]
+                }
+            },
+            methods: {
+                addToCart(item) {
+                    if (item.selected == 'dodaj do koszyka') {
+                        item.selected = 'w koszyku'
+                    } else {
+                        item.selected = 'dodaj do koszyka'
+                    }
+                    console.log(this.products);
+                }
+            },
+            computed: {
+                
+            }
+        }).mount("#app")
+
+    </script>
+</body>
+
+</html>

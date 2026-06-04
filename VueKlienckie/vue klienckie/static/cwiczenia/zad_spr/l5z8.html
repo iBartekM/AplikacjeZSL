@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/zad.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app">
+        <comp-a></comp-a>
+    </div>
+
+    <script>
+        const ComponentA = {
+ 
+    data () {
+        return appData; // komponent pobiera dane globalne
+    },
+
+    template:
+        `<div>
+            <p>EL1: {{ items[0].text }}</p>
+            <p>EL2: {{ items[1].text }}</p>
+        </div>
+        <p>{{text}}</p>
+        <div v-for="item in items">  
+            {{getItem(item)}}<input type="checkbox">
+        </div>   
+        <input type="text" v-model="input1" v-on:keyup.enter="changeT">    
+        <div>
+            <input v-model="input" type="text" >
+            <button @click="addItem">add</button>
+        </div>
+`,
+methods: {
+    getItem(item) {
+                    return item.text
+                },
+                addItem() {
+                    let obj = {text: this.input}
+                    console.log(obj);
+                    this.items.push(obj)
+                },
+                changeT() {
+                    this.text = this.input1
+                }   
+}
+}
+
+        const appData = {
+    title:"app title",
+    items: [
+        { text: "element 1" },
+        { text: "element 2" },
+
+    ],
+    text: 'Komponenty',
+    input: '',
+    input1: ''
+    
+}
+        const app = Vue.createApp({
+
+            data() {
+                return {
+                     appData
+                }
+            },
+            methods: {
+               
+            },
+            computed: {
+                
+            },
+            components: {
+                'comp-a': ComponentA
+            }
+        }).mount("#app")
+
+    </script>
+</body>
+
+</html>

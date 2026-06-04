@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Manager</title>
+</head>
+<body>
+    <h1>File Manager</h1>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Obraz</th>
+                <th>Name</th>
+                <th>Size</th>
+                <th>Type</th>
+                <th>Show</th>
+                <th>Info</th>
+                <th>Download</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each files}}
+                <tr><td>{{this.id}}</td>
+                    <td>
+                        {{#if (eq this.type 'image/jpeg')}}
+                            <img src="/gfx/jpeg.png" alt="{{this.name}}" style="max-width: 50px; max-height: 50px;">
+                        {{else if (eq this.type 'image/png')}}
+                            <img src="/gfx/png.png" alt="{{this.name}}" style="max-width: 50px; max-height: 50px;">
+                        {{else if (eq this.type 'text/plain')}}
+                            <img src="/gfx/txt.png" alt="txt" style="max-width: 50px; max-height: 50px;">
+                        {{else}}
+                            <img src="/gfx/default.png" alt="default" style="max-width: 50px; max-height: 50px;">
+                        {{/if}}
+                    </td>
+                    <td>{{this.name}}</td>
+                    <td>{{this.size}}</td>
+                    <td>{{this.type}}</td>
+                    <td><a href="/show/{{this.type}}/{{this.name}}">Show</a></td>
+                    <td><a href="/info/{{this.name}}">Info</a></td>
+                    <td><a href="/download/{{this.name}}">Download</a></td>
+                    <td><a href="/delete/{{this.name}}">Delete</a></td>
+                </tr>
+            {{/each}}
+        </tbody>
+    </table>
+</body>
+</html>

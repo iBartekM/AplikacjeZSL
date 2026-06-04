@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app">
+        <h1>{{ title }}</h1>
+        <p class="con">{{ content }}</p>
+        <div class="d21">
+            <div class="pad">
+                <p>Uzupełnij dane</p>
+                <form action="/aaa" method="POST">
+                    <div>
+                        <input class="block" type="text">
+                        <input class="block" type="text">
+                        <input class="block" type="text">
+                        <input class="block" type="text">
+                        <input class="block" type="submit">
+                    </div>
+                </form>
+            </div>
+            <div class="pad">
+                <p>Długość:</p>
+                <p>Długość:</p>
+                <p>Długość:</p>
+                <p>Długość:</p>
+            </div>
+            <div class="pad">
+                <p>Sprawdź poprawność danych</p>
+                <p>Imię i nazwisko:</p>
+                <p>Wiek:</p>
+                <p>Zawód:</p>
+                <p>Wynagrodzenie:</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        Vue.createApp({
+
+            data() {
+                return {
+                    title: "02. Forms",
+                    content: "v-model, computed",
+                    name: "",
+                    age: "",
+                    zaw: "",
+                    sal: "",
+                }
+            },
+            methods: {
+
+            }
+        }).mount("#app")
+
+    </script>
+</body>
+
+</html>

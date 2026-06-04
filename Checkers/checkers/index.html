@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script type="module" src="/index.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      .loginPopup {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        width: 50%;
+        height: 50%;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: rgb(60, 60, 60);
+        border-radius: 50px;
+        gap: 30px;
+        opacity: 0.7;
+      }
+      .loadingDiv,
+      .userExists,
+      .waitingForOpponent {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 50%;
+        height: 50%;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: rgb(60, 60, 60);
+        border-radius: 50px;
+        opacity: 0.7;
+      }
+      .loginBtn,
+      .resetBtn {
+        width: 50%;
+        height: 50px;
+        font-size: 36px;
+      }
+      .loginInput {
+        width: 50%;
+        height: 30px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="loginPopup">
+      <h1>Login</h1>
+      <input class="loginInput" type="text" />
+      <button class="loginBtn">Login</button>
+      <button class="resetBtn">Reset</button>
+    </div>
+    <div class="loadingDiv" style="display: none">
+      <h1>Room is already full</h1>
+    </div>
+    <div class="userExists" style="display: none">
+      <h1>That user already exists</h1>
+    </div>
+    <div class="waitingForOpponent" style="display: none">
+      <h1>Waiting for opponent</h1>
+    </div>
+    <div id="root"></div>
+  </body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="libs/jquerry.js"></script>
+    <style>
+        h1 {
+            color: blue;
+        }
+
+        .td1 {
+            border: 2px solid black;
+            width: 100px;
+            height: 50px;
+        }
+
+        .tr1 {
+            border: 2px solid black;
+            background-color: red;
+            width: 100px;
+            height: 50px;
+        }
+    </style>
+    <script>
+        $(document).ready(function () {
+            console.log("ready");
+            let lps = ["lp", "cena", "produkt"]
+            let ceny = ["5,60", "3,23", "7,45", "10,00", "3,20"]
+            let produkty = ["chleb", "mąka", "masło", "kefir", "dżem"]
+            console.log(lps, ceny, produkty);
+            $("#utw").on("click", function () {
+                console.log("klik");
+                let tr = $("<tr>")
+                $("#tab").append(tr)
+                for (let i = 0; i < lps.length; i++) {
+                    let td = $("<td>")
+                        .addClass("td1")
+                    tr.append(td)
+                }
+                for (let j = 0; j < ceny.length; j++) {
+                    let tr = $("<tr>")
+                    $("#tab").append(tr)
+                    let td = $("<td>")
+                        .addClass("td1")
+                    tr.append(td)
+                    for (let h = 0; h < lps.length - 1; h++) {
+                        let td = $("<td>")
+                            .addClass("td1")
+                        tr.append(td)
+                    }
+                }
+            })
+        })
+    </script>
+</head>
+
+<body>
+    <h1>T: tablice</h1>
+    <button id="utw">UTWÓRZ TABELE</button>
+    <table id="tab">
+    </table>
+</body>
+
+</html>

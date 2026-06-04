@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dratewka</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div class="game-container">
+      <div class="location-container">
+        <div class="top-text" style="overflow: scroll; height: 2em"></div>
+        <div class="images">
+          <div class="location-image-container">
+            <img src="./images/11.gif" alt="" class="location-image" />
+          </div>
+          <div class="compass-container">
+            <img src="./images/kompas.bmp" alt="" class="compass-image" />
+          </div>
+        </div>
+        <div class="possible-directions"></div>
+        <br />
+        <div class="bottom-text">
+          <div class="visible-elements">Nothing in sight.</div>
+          <br />
+          <div class="carried-items">No items carried.</div>
+          <br />
+          <div class="info-text"></div>
+          <br />
+        </div>
+        <div id="input-container" class="input-container">
+          <span class="prompt-text">What next?</span>
+          <span class="prompt-input"></span><span id="cursor">█</span>
+          <input type="text" class="user-input" style="opacity: 0" />
+        </div>
+        <div
+          id="output-container"
+          style="display: none"
+          class="output-container"
+        >
+          <span class="output-text">AAAAAA</span>
+        </div>
+      </div>
+    </div>
+    <script src="script.js" type="module"></script>
+  </body>
+</html>

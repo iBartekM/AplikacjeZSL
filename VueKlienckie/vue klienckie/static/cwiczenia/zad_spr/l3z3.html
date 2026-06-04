@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/zad.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app">
+        <button @click="addItem">klik</button>
+        <input v-model="input" type="text" v-on:keyup.enter="addItem">
+        <div class="div">
+            <li v-for="item in items" v-bind:class="{ 'active':item.checked}">
+                {{getItem(item)}}<input type="checkbox" v-model="item.checked"> 
+            </li>
+        </div>
+    </div>
+
+    <script>
+        const app = Vue.createApp({
+
+            data() {
+                return {
+                    items: [
+                        { text: "element 1", checked: true },
+                        { text: "element 2", checked: false },
+                        { text: "element 3", checked: false },
+                        ],
+                        input: ''
+                }
+            },
+            methods: {
+                getItem(item) {
+                    return item.text
+                },
+                addItem() {
+                    let obj = {text: this.input, checked:false}
+                    console.log(obj);
+                    this.items.push(obj)
+                }          
+            },
+            computed: {
+                
+            }
+        }).mount("#app")
+
+    </script>
+</body>
+
+</html>

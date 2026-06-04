@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .green {
+            color: green;
+        }
+
+        .yellow {
+            color: yellow;
+        }
+
+        .red {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        let dna = prompt("Podaj DNA");
+        document.write(dna + "<br>")
+        let DNA = dna.toUpperCase()
+        document.write(DNA + "<br>")
+        let tryplety = [];
+        for (let i = 0; i < DNA.length; i += 3) {
+            let tryplet = DNA.slice(i, i + 3);
+            tryplety.push(tryplet)
+        }
+        document.write(tryplety.join(" ").replace(/ATG/g, "<strong class='green'>ATG</strong>").replace(/TAA/g, '<span class="yellow">TAA</span>').replace(/TAG/g, '<span class="yellow">TAG</span>').replace(/TGA/g, '<span class="yellow">TGA</span>') + "<br>")
+        document.write(tryplety.join(" ").replace(/A/g, "X").replace(/T/g, "A").replace(/X/g, "T").replace(/G/g, "Y").replace(/C/g, "G").replace(/Y/g, "C") + "<br>")
+        document.write(tryplety.join(" ").replace(/A/g, "X").replace(/T/g, "A").replace(/X/g, "T").replace(/G/g, "Y").replace(/C/g, "G").replace(/Y/g, "C").toLowerCase() + '<br>')
+        let LicznikKond = []
+        tryplety.forEach(function (tryplet) {
+            if (LicznikKond[tryplet]) {
+                LicznikKond[tryplet]++;
+            }
+            else {
+                LicznikKond[tryplet] = 1;
+            }
+        })
+        function losowyKolor() {
+            var red = Math.floor(Math.random() * 256);
+            var green = Math.floor(Math.random() * 256);
+            var blue = Math.floor(Math.random() * 256);
+            return "rgb(" + red + ", " + green + ", " + blue + ")";
+        }
+        let kolor = losowyKolor()
+        document.write(kolor + "<br>");
+        let posortowane = Object.entries(LicznikKond).sort((a, b) => b[1] - a[1]);
+        //Jeśli b jest większe od a to ustawia b na wyzszej pozycji, Object.entries to skonwertowany LicznikKond w formie tablicy z kluczami (kodonami) i wartościami (ilością danych trypletów)
+        posortowane.forEach(function (entry) {
+            document.write(entry[0] + " - " + entry[1] + "<br>"); //Entry[0] to pierwszy klucz z podtablicy, Entry[1] to wartość z podtablicy
+        })
+
+    </script>
+</body>
+
+</html>

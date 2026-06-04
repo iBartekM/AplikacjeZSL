@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app">
+        <h1>{{ title }}</h1>
+        <p class="con">{{ content }}</p>
+        <div class="main">
+            <test-component data-head="child-component" :func-prop="updateDataInParent" />
+        </div>
+        <p>Value in parent {{parentValue}}</p>
+    </div>
+    <script>
+        const TestComponent = {
+            template: `
+                <h3>{{dataHead}}</h3>
+                <button @click="addItem(111)">dodaj 111</button>
+                <button @click="addItem(222)">dodaj 222</button>
+                <button @click="addItem(333)">dodaj 333</button>
+                `,
+            props: ['dataHead', "funcProp"],
+            methods: {
+                addItem(val) {
+                    this.funcProp(val)
+                },
+            }
+        }
+        Vue.createApp({
+
+            data() {
+                return {
+                    title: "07. Komponenty",
+                    content: "komunikacja child -> parent => funkacja jako prop komponentu",
+                    parentValue: 0
+                }
+            },
+            methods: {
+                updateDataInParent(val) {
+                    this.parentValue = val
+                }
+            },
+            components: {
+                'test-component': TestComponent
+            }
+        }).mount("#app")
+
+    </script>
+</body>
+
+</html>

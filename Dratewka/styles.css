@@ -1,0 +1,64 @@
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("./PressStart2P.ttf") format("truetype");
+}
+body {
+  font-family: "Press Start 2P", sans-serif;
+}
+
+.game-container {
+  width: 100%;
+  max-width: 800px;
+  background-color: #2d2d2d;
+  color: white;
+}
+
+.location-container {
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.location-image {
+  max-width: 100%;
+  height: auto;
+}
+
+.prompt-text {
+  font-weight: bold;
+}
+
+.user-input {
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-top: 10px;
+}
+
+.output-text {
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-top: 10px;
+}
+
+.visible-elements,
+.carried-items {
+  font-style: italic;
+}
+
+.bottom-text > div {
+  margin-bottom: 10px;
+}
+.images {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 10px;
+}
+.direction-cover {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background-color: black;
+}

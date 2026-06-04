@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style></style>
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <style>
+      table,
+      tr,
+      td {
+        border: 2px solid black;
+        text-align: center;
+      }
+      .slider-input {
+        width: 80%;
+        margin: 10px;
+      }
+      .cell-value {
+        width: 80%;
+        margin: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <table id="1"></table>
+    <script>
+      let lps = ["lp", "cena", "produkt", "szt", "nowa cena"];
+      let ceny = ["5,60", "3,23", "7,45", "10,00", "3,20"];
+      let produkty = ["chleb", "mąka", "masło", "kefir", "dżem"];
+      let td = $("<td>"); // komórka tabeli
+      let tr = $("<tr>"); // wiersz tabeli
+
+      for (let i = 0; i < lps.length; i++) {
+        let td = $("#1").append("<td>" + lps[i] + "</td>");
+      }
+      for (let y = 0; y < produkty.length; y++) {
+        $("#1")
+          .append("<tr>")
+          .append(
+            "<td color='red'>" +
+              (y + 1) +
+              "</td>" +
+              "<td id='cena" +
+              y +
+              "'>" +
+              ceny[y] +
+              "</td>" +
+              "<td>" +
+              produkty[y] +
+              "</td>"
+          );
+        $("#1").append(
+          "<td><input id='slider" +
+            y +
+            "'" +
+            " class='.slider-input' type='range' max='5' min='1' value='1'/></td>"
+        );
+        $("#1").append(
+          "<td type='text' id='price" +
+            y +
+            "'" +
+            "class='.cell-value'>" +
+            ceny[y] +
+            "</td>"
+        );
+      }
+      let sum = 0;
+      for (let k = 0; k < ceny.length; k++) {
+        let cenanum = parseFloat(ceny[k].replace(",", ".") * 100) / 100;
+        sum += cenanum;
+      }
+      console.log(sum);
+
+      for (let z = 0; z < ceny.length; z++) {
+        $(`#slider${z}`).on("change", function () {
+          let amount = $(`#slider${z}`).val();
+          let cena = parseFloat($(`#cena${z}`).html().replace(",", "."));
+          let fullamount = cena * amount;
+          $(`#price${z}`).text(Math.floor(fullamount * 100) / 100);
+          let sum = 0;
+          for (let g = 0; g < ceny.length; g++) {
+            let price = parseFloat($(`#price${g}`).html().replace(",", "."));
+            sum += price;
+          }
+          console.log(sum);
+          $("#sum").text(parseFloat(sum * 100) / 100);
+        });
+      }
+      let row = $("#1").append("<tr></tr>");
+      let cell = $("#1").append("<td>Suma</td>");
+      row.append(cell);
+      $("#1").append(row);
+
+      let cell1 = $("#1").append("<td id='sum' colspan='4'>" + sum + "</td>");
+      row.append(cell1);
+      $("#1").append(tr);
+    </script>
+  </body>
+</html>

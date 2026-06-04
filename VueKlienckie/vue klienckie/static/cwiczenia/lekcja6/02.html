@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lekcja 6 ćwiczenie 1</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <div id="app">
+        <h1>02.HTML templates</h1>
+        <h3>v-for</h3>
+        <comp v-for="digit in array" class="divBlock blueBorder"></comp>
+    </div>
+    <template id="test">
+        <h4>to jest HTML template component</h4>
+    </template>
+
+    <script>
+        const comp = {
+            template: "#test"
+        }
+        const app = Vue.createApp({
+            data() {
+                return {
+                    array: [1, 2, 3, 4, 5]
+                }
+            },
+            methods: {
+
+            },
+            components: {
+                "comp": comp,
+            },
+        }).mount("#app")
+    </script>
+</body>
+
+</html>

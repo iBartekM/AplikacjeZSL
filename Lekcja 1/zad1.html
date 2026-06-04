@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Tryb Edycji</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .main-container {
+            position: relative;
+            text-align: center;
+        }
+
+        .kwadrat {
+            margin-top: 100px;
+            width: 300px;
+            height: 300px;
+            background-color: gray;
+            transition: background-color 0.3s;
+            position: relative;
+            margin-bottom: 10px; /* Odległość między kwadratem a przyciskiem */
+        }
+
+        .edycja {
+            background-color: red !important;
+        }
+
+        .hidden-text {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white; /* Kolor tekstu na biały */
+            font-style: italic; /* Ustawiamy kursywę */
+            font-family: cursive, sans-serif; /* Używamy czcionki kursywnej lub domyślnej sans-serif, jeśli czcionka kursywa nie jest dostępna */
+        }
+
+        .temat {
+            text-align: center;
+        }
+
+        .temat h1 {
+            color: blue; /* Kolor niebieski */
+            width: 200px; /* Szerokość tekstu */
+            word-wrap: break-word; /* Zawijanie tekstu */
+            margin: 0 auto; /* Wyśrodkowanie tekstu */
+        }
+
+        button {
+            background-color: gray;
+            color: white;
+            padding: 10px 20px; /* Rozmiar przycisku */
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s, border 0.3s !important; /* Dodanie efektu przejścia */
+        }
+
+        button.clicked {
+            background-color: red;
+            border: 5px solid red !important; /* Zmiana koloru tła i obramowania po kliknięciu */
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="temat">
+            <h1>T: jQuery - zdarzenia</h1>
+        </div>
+        <button id="przycisk">Edycja</button>
+        <div class="kwadrat">
+            <div class="hidden-text">type text</div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            var edycjaAktywna = false;
+
+            $('#przycisk').click(function() {
+                edycjaAktywna = !edycjaAktywna; // Zmiana stanu zmiennej edycjaAktywna na przeciwny
+                if (edycjaAktywna) {
+                    $('.kwadrat').addClass('edycja');
+                    $('.hidden-text').show();
+                    $('.temat h1').text('Obsługa zdarzeń dodana'); // Zmiana tekstu na "Obsługa zdarzeń dodana"
+                } else {
+                    $('.kwadrat').removeClass('edycja');
+                    $('.hidden-text').hide();
+                    $('.temat h1').text('Obsługa zdarzeń zdjęta'); // Zmiana tekstu na "Obsługa zdarzeń zdjęta"
+                }
+
+                // Dodanie/Usunięcie klasy "clicked" po kliknięciu na przycisk
+                $(this).toggleClass('clicked');
+            });
+
+            $('.kwadrat').mouseenter(function() {
+                if (edycjaAktywna) {
+                    $('.kwadrat').addClass('edycja');
+                    $('.hidden-text').show();
+                }
+            });
+
+            $('.kwadrat').mouseleave(function() {
+                if (edycjaAktywna) {
+                    $('.kwadrat').removeClass('edycja');
+                    $('.hidden-text').hide();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

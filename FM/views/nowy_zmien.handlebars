@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/styles/style_nowy.css" type="text/css">
+</head>
+
+<body>
+    <div id="pliki">
+        <div id="katalog_names">
+            <h2>Directories:</h2>
+        </div>
+        <div id="katalogi">
+            {{#each folders}}
+            <div class="folder">
+                <img src="/gfx/folder.jpg">
+                <a href="/fm_cz2/{{this}}">{{this}}</a>
+                <a href="/delete_dir/{{this}}" id="usuwanie">X</a>
+                <a href="/rename_dir_form/{{this}}">Zmień nazwę</a>
+            </div>
+            {{/each}}
+        </div>
+        <div id="katalog_names">
+            <h2>Files:</h2>
+        </div>
+        <div id="pliki_txt">
+            {{#each otherFiles}}
+            <div class="folder">
+                {{#if (eq (fileType this) 'jpg')}}
+                <img src="/gfx/jpeg.png">
+                {{else if (eq (fileType this) 'png')}}
+                <img src="/gfx/png.png">
+                {{else if (eq (fileType this) 'txt')}}
+                <img src="/gfx/txt.png">
+                {{else}}
+                <img src="/gfx/default.png">
+                {{/if}}
+                <a href="/viewfile/{{this}}">{{this}}</a>
+                <a href="/delete_txt/{{this}}" id="usuwanie">X</a>
+            </div>
+            {{/each}}
+        </div>
+    </div>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zmień nazwę folderu</title>
+</head>
+
+<body>
+    <h1>Zmień nazwę folderu</h1>
+    <form action="/rename_dir" method="post">
+        <input type="hidden" name="oldName" value="{{oldName}}">
+        Nowa nazwa: <input type="text" name="newName" required><br><br>
+        <button type="submit">Zatwierdź</button>
+    </form>
+</body>
+
+</html>
+</body>
+
+</html>

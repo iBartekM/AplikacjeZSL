@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app">
+        <h1>{{ title }}</h1>
+        <p class="con">{{ content }}</p>
+        <div class="main">
+            <div class="prom5">
+                <test-component v-for="digit in digitsArray" v-bind:prop-x="digit" data-head="child-component" />
+            </div>
+        </div>
+
+    </div>
+    <script>
+        const TestComponent = {
+            template: `
+                <h3>{{dataHead}}</h3>
+                <p>data from parent: {{propX}}</p>
+                <p>data in component: {{x}}</p>
+                <button @click="add">dodaj 1</button>
+                `,
+            props: ["dataHead", 'propX', 'x'],
+            data() {
+                return { x: this.propX }
+            },
+            methods: {
+                add() {
+                    this.x++
+                }
+            }
+        }
+        Vue.createApp({
+
+            data() {
+                return {
+                    title: "06. Komponenty",
+                    content: "komponenty z tablicy: komunikacja rodzic (aplikacja) -> dziecko (komponent) => zmiana data oraz dzaiłanie wewnątrz child",
+                    digitsArray: [1, 4, 16]
+                }
+            },
+            methods: {
+
+            },
+            components: {
+                'test-component': TestComponent
+            }
+        }).mount("#app")
+
+    </script>
+</body>
+
+</html>

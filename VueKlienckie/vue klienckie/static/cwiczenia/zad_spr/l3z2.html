@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/zad.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app">
+        <button v-on:click="showElement">{{text}}</button>
+        <h3 class="show" v-show="show">eleemnt</h3>
+        
+    </div>
+
+    <script>
+
+        const app = Vue.createApp({
+
+            data() {
+                return {
+                   text: 'klik',
+                   show: true
+                }
+            },
+            methods: {
+                showElement() {
+                    if (this.show == true) {
+                        this.show = false;
+                    } else {
+                        this.show = true
+                    }  
+            },
+            },
+            computed: {
+                
+            }
+        }).mount("#app")
+
+    </script>
+</body>
+
+</html>

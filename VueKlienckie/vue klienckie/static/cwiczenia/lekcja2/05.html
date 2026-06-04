@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app">
+        <h1>{{ title }}</h1>
+        <p class="con">{{ content }}</p>
+        <h2>samochód: {{getCar}}</h2>
+        <h2>rok produkcji: {{getYear}}</h2>
+        <hr>
+        <h2>samochód: {{getCarP}}</h2>
+        <h2>rok produkcji: {{getYearP}}</h2>
+        <hr>
+        <h2>samochód: {{getCarE}} </h2>
+        <h2>rok produkcji: {{getYearE }} </h2>
+        <hr>
+        <h2>samochód: {{getCarE}} </h2>
+        <h2>rok produkcji: {{getYearE }} </h2>
+    </div>
+    <script>
+        const app = Vue.createApp({
+
+            data() {
+                return {
+                    type: "Fiat",
+                    year: 1989,
+                    model: "Panda",
+                    title: "05: computed properties",
+                    content: "computed w odróżnieniu od methods wykonują się tylko raz, patrz konsola. Nie mają nawiasów podczas wywoływania"
+                }
+            },
+            computed: {
+                getCarE() {
+                    const car = "To jest auto: " + this.type + "" + this.model
+                    console.log(car)
+                    return car
+                },
+                getCar() {
+                    const car = this.type + " " + this.model
+                    return car
+                },
+                getCarP() {
+                    const car = this.type + "-" + this.model
+                    return car
+                },
+                getYearE() {
+                    const year = "To jest rok: " + this.year
+                    console.log(year)
+                    return year
+                },
+                getYear() {
+                    const year = this.year
+                    return year
+                },
+                getYearP() {
+                    const year = this.year + "000"
+                    return year
+                }
+            }
+        }).mount("#app")
+
+    </script>
+</body>
+
+</html>
